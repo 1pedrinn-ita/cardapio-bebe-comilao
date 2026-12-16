@@ -407,18 +407,23 @@ const UPSELL = {"url":"/upsell1","nome":"Cozinha do Bebê em Vídeo","chamada":"
 const CATS_HOJE = ["m6","m8","m10","m12","m18"];
 const SUPORTE = {"email":"centralcozinhadobebe@gmail.com","whatsapp":""};      /* {email, whatsapp} — o que estiver vazio não aparece */  /* categorias usadas na "Sugestão de hoje" */
 /* ==================== PLANO BÁSICO ====================
-   O mesmo app aberto em /basico vira o Plano Básico: 50 receitas (10 por idade),
-   sem vídeos, cardápios, lista de compras, bônus e apostilas. /app continua o Completo. */
+   O mesmo app aberto em /basico vira o Plano Básico: 50 receitas (10 por idade, algumas com vídeo),
+   sem cardápios, lista de compras, bônus e apostilas. /app continua o Completo. */
 const BASICO = location.pathname.indexOf("/basico")===0 || new URLSearchParams(location.search).get("plano")==="basico";
-const UPGRADE_URL = "";   /* checkout do upgrade para o Completo; vazio = o cartão aparece sem botão */
+const UPGRADE_URL = "";
+const VIDEOS_BASICO = ["v03","v01","v02","v13","v14"];   /* vídeos liberados no Básico (o resto fica só no Completo) */
+const TOTAL_VIDEOS = RECIPES.filter(r=>r.video).length;   /* checkout do upgrade para o Completo; vazio = o cartão aparece sem botão */
 if(BASICO){
   const manter = [];
-  Object.keys(CATS).forEach(k=>manter.push(...RECIPES.filter(r=>r.cat===k && r.img && !r.video).slice(0,10)));
+  Object.keys(CATS).forEach(k=>{
+    const comVideo = RECIPES.filter(r=>r.cat===k && VIDEOS_BASICO.includes(r.video));
+    manter.push(...comVideo, ...RECIPES.filter(r=>r.cat===k && r.img && !r.video).slice(0, 10-comVideo.length));
+  });
   RECIPES.splice(0, RECIPES.length, ...manter);
   BONUSES.length = 0; LIBRARY.length = 0; PLANO.length = 0;
   Object.keys(BONUS_RECIPES).forEach(k=>delete BONUS_RECIPES[k]);
 }
-const BLOQUEADAS = ["videos","cardapios","semana","substituicoes","lista","bonus"];
+const BLOQUEADAS = ["cardapios","semana","substituicoes","lista","bonus"];
 const isLocalVid = id => /^v\d+$/.test(id||"");   /* vídeo guardado no próprio app: /app/v01.mp4 + capa v01.jpg */
 const drive = id => "https://drive.google.com/file/d/"+id+"/view";
 const thumb = (id,w) => isLocalVid(id) ? "/app/"+id+".jpg" : "https://drive.google.com/thumbnail?id="+id+"&sz=w"+(w||480);
@@ -559,7 +564,7 @@ ${BASICO?`      <div class="start-step"><span class="n">1</span><div><b>Escolha 
   </section>`:""}
   ${BASICO?`<section class="sec"><div class="upgrade">
     <div class="ug-top"><span class="ug-tag">🔒 PLANO COMPLETO</span><b>Libere tudo o que falta no seu app</b></div>
-    <ul><li>+160 receitinhas extras</li><li>Receitas em vídeo</li><li>Cardápios por idade, semana a semana</li><li>Lista de compras com a feira somada</li><li>Guia de Introdução Alimentar</li><li>Bônus exclusivos e atualizações futuras</li></ul>
+    <ul><li>+160 receitinhas extras</li><li>+${TOTAL_VIDEOS-VIDEOS.length} receitas em vídeo</li><li>Cardápios por idade, semana a semana</li><li>Lista de compras com a feira somada</li><li>Guia de Introdução Alimentar</li><li>Bônus exclusivos e atualizações futuras</li></ul>
     ${UPGRADE_URL?`<a class="btn" href="${UPGRADE_URL}" target="_blank" rel="noopener">Quero o Plano Completo</a>`:`<p class="ug-sup">Para mudar para o Completo, fale com o suporte${SUPORTE.email?`: <a href="mailto:${SUPORTE.email}">${SUPORTE.email}</a>`:""}.</p>`}
   </div></section>`:UPSELL?`<section class="sec">
     <div class="upsell" onclick="window.open('${UPSELL.url}','_blank','noopener')"><span class="u-ic">🎬</span><div><b>${esc(UPSELL.chamada)}</b><span>${esc(UPSELL.texto)}</span></div><span class="go">Conhecer</span></div>
@@ -604,7 +609,7 @@ function recipesView(){
     <div class="pills">
       <button class="pill ${state.filter==="todas"?"active":""}" onclick="setFilter('todas')">Todas (${RECIPES.length})</button>
       <button class="pill ${state.filter==="favs"?"active":""}" onclick="setFilter('favs')">❤️ Favoritas (${state.favs.size})</button>
-      ${BASICO?"":`<button class="pill pill-vid ${state.filter==="video"?"active":""}" onclick="setFilter('video')">▶ Com vídeo (${RECIPES.filter(r=>r.video).length})</button>`}
+      <button class="pill pill-vid ${state.filter==="video"?"active":""}" onclick="setFilter('video')">▶ Com vídeo (${RECIPES.filter(r=>r.video).length})</button>
       ${CAT_ORDER.map(k=>`<button class="pill ${state.filter===k?"active":""}" onclick="setFilter('${k}')">${CATS[k].icon} ${CATS[k].label} (${counts[k]||0})</button>`).join("")}
     </div>
   </div>
