@@ -2,18 +2,16 @@
    Como funciona (History API):
    1. Ao carregar, a página duplica a própria entrada do histórico com pushState (marcada com funilVoltar).
    2. O "Voltar" sai da cópia e cai na entrada original, ainda nesta página: dispara popstate e o aviso abre.
-   3. Daí em diante o histórico é o normal: um novo "Voltar" sai da página. O aviso aparece uma vez por
-      página na sessão (sessionStorage), então não há loop.
+   3. Daí em diante o histórico é o normal: um novo "Voltar" sai da página. O aviso aparece uma vez
+      a cada vez que a página é aberta, então não há loop.
    Obs.: no Chrome, a cópia só segura o "Voltar" depois que a pessoa tocar/clicar na página
    (regra do navegador contra sites que prendem o usuário); sem interação, o "Voltar" sai direto. */
 (function () {
-  var CHAVE = "funil-voltar:" + location.pathname, HASH = location.hash;
+  var HASH = location.hash;
 
-  function jaMostrou() { try { return !!sessionStorage.getItem(CHAVE); } catch (e) { return false; } }
-  function marcar() { try { sessionStorage.setItem(CHAVE, "1"); } catch (e) {} }
   function armadilha(estado) { return !!(estado && estado.funilVoltar); }
 
-  if (jaMostrou() || !window.history || !history.pushState || typeof HTMLDialogElement !== "function") return;
+  if (!window.history || !history.pushState || typeof HTMLDialogElement !== "function") return;
   if (!armadilha(history.state)) history.pushState({ funilVoltar: true }, "");
 
   var dlg;
@@ -43,7 +41,6 @@
     /* ignora navegação que não é a saída da página: voltar para a cópia ou trocar de âncora (#topo) */
     if (armadilha(e.state) || location.hash !== HASH) return;
     removeEventListener("popstate", aoVoltar);
-    marcar();
     if (!dlg) montar();
     dlg.showModal();
   });
