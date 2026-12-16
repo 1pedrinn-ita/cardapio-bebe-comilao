@@ -6,7 +6,7 @@
 <title>Cozinha do Bebê · Suas receitinhas</title>
 <meta name="description" content="Seu app de receitinhas da Cozinha do Bebê: cardápios por fase, receitas e bônus, tudo no celular."><meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#D97B4F">
-<link rel="manifest" href="/app/manifest.json"><link rel="icon" href="/marca/icone.svg" type="image/svg+xml">
+<link rel="manifest" href="/app/manifest.json" id="mf"><script>if(location.pathname.indexOf("/basico")===0||/[?&]plano=basico\b/.test(location.search))document.getElementById("mf").href="/app/manifest-basico.json";</script><link rel="icon" href="/marca/icone.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" href="/app/icon-192.png">
 <link rel="apple-touch-icon" href="/app/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -375,6 +375,14 @@ img{display:block}
   .meal .m-art{display:none}.day{break-inside:avoid;box-shadow:none}
   body{background:#fff}.page{padding:0}.steps li{border:none;padding:6px 0}
 }
+.upgrade{border-radius:20px;padding:18px 18px 16px;background:linear-gradient(150deg,#3B1D0B,#6B3417);color:#fff;box-shadow:0 14px 30px -16px rgba(60,25,5,.7)}
+.upgrade .ug-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;background:rgba(255,255,255,.14);border-radius:99px;padding:5px 10px;margin-bottom:8px}
+.upgrade .ug-top b{display:block;font-size:19px;line-height:1.2}
+.upgrade ul{list-style:none;margin:12px 0 14px;padding:0;display:grid;gap:7px}
+.upgrade li{font-size:14px;padding-left:24px;position:relative;opacity:.95}
+.upgrade li:before{content:"🔒";position:absolute;left:0;font-size:12px;top:1px}
+.upgrade .btn{display:block;text-align:center;background:#E0662C;color:#fff;border-radius:14px;padding:13px;font-weight:800;text-decoration:none}
+.upgrade .ug-sup{font-size:13px;opacity:.85}.upgrade .ug-sup a{color:#FFC78F;font-weight:700}
 </style>
 </head>
 <body id="_R0WcDrorg9R9KKEPi5I7WCKJiu93" data-page="_LcmwYtTUmfMtDSfu2cqw" data-page-type="html" data-atomic-uid="R0WcDrorg9R9KKEPi5I7WCKJiu93" data-page-version="mxg8jolz">
@@ -398,6 +406,19 @@ const CAT_ORDER = Object.keys(CATS);
 const UPSELL = {"url":"/upsell1","nome":"Cozinha do Bebê em Vídeo","chamada":"Quer fazer as papinhas junto com a Mari, em vídeo?","texto":"Conheça a Cozinha do Bebê em Vídeo: receitas de papinha e comidinha de bebê em vídeo, do começo ao fim."};        /* null ou {url, nome, chamada, texto} */
 const CATS_HOJE = ["m6","m8","m10","m12","m18"];
 const SUPORTE = {"email":"centralcozinhadobebe@gmail.com","whatsapp":""};      /* {email, whatsapp} — o que estiver vazio não aparece */  /* categorias usadas na "Sugestão de hoje" */
+/* ==================== PLANO BÁSICO ====================
+   O mesmo app aberto em /basico vira o Plano Básico: 50 receitas (10 por idade),
+   sem vídeos, cardápios, lista de compras, bônus e apostilas. /app continua o Completo. */
+const BASICO = location.pathname.indexOf("/basico")===0 || new URLSearchParams(location.search).get("plano")==="basico";
+const UPGRADE_URL = "";   /* checkout do upgrade para o Completo; vazio = o cartão aparece sem botão */
+if(BASICO){
+  const manter = [];
+  Object.keys(CATS).forEach(k=>manter.push(...RECIPES.filter(r=>r.cat===k && r.img && !r.video).slice(0,10)));
+  RECIPES.splice(0, RECIPES.length, ...manter);
+  BONUSES.length = 0; LIBRARY.length = 0; PLANO.length = 0;
+  Object.keys(BONUS_RECIPES).forEach(k=>delete BONUS_RECIPES[k]);
+}
+const BLOQUEADAS = ["videos","cardapios","semana","substituicoes","lista","bonus"];
 const isLocalVid = id => /^v\d+$/.test(id||"");   /* vídeo guardado no próprio app: /app/v01.mp4 + capa v01.jpg */
 const drive = id => "https://drive.google.com/file/d/"+id+"/view";
 const thumb = (id,w) => isLocalVid(id) ? "/app/"+id+".jpg" : "https://drive.google.com/thumbnail?id="+id+"&sz=w"+(w||480);
@@ -433,7 +454,7 @@ const TABS = [
   {r:"cardapios", i:"🗓️", l:"Cardápios"},
   {r:"lista", i:"🛒", l:"Lista"},
 ];
-function navHTML(cls){ return TABS.filter(t=>!(t.r==="videos"&&!VIDEOS.length)&&!(t.r==="cardapios"&&!MEALS.length&&!HAS_PLANO)).map(t=>`<button data-r="${t.r}" onclick="go('${t.r}')">${cls==='b'?`<span class="bn-i">${t.i}</span><span class="bn-l">${t.l}</span>`:t.l}</button>`).join(""); }
+function navHTML(cls){ return TABS.filter(t=>!(BASICO&&t.r==="lista")&&!(t.r==="videos"&&!VIDEOS.length)&&!(t.r==="cardapios"&&!MEALS.length&&!HAS_PLANO)).map(t=>`<button data-r="${t.r}" onclick="go('${t.r}')">${cls==='b'?`<span class="bn-i">${t.i}</span><span class="bn-l">${t.l}</span>`:t.l}</button>`).join(""); }
 document.getElementById("navTop").innerHTML = navHTML("t");
 document.getElementById("navBottom").innerHTML = navHTML("b");
 function go(route, param){ location.hash = "#/"+route+(param!=null?"/"+encodeURIComponent(param):""); }
@@ -489,9 +510,9 @@ function homeView(){
   <div class="stats">
     <div class="stat"><b>${RECIPES.length}</b><span>receitas por idade</span></div>
     ${HAS_PLANO?`<div class="stat"><b>${PLANO.length}</b><span>semanas de cardápio</span></div>`:""}
-    <div class="stat"><b>${total}</b><span>receitas com os bônus</span></div>
+    ${BASICO?`<div class="stat"><b>${CAT_ORDER.length}</b><span>fases por idade</span></div>`:`<div class="stat"><b>${total}</b><span>receitas com os bônus</span></div>`}
     ${VIDEOS.length?`<div class="stat"><b>${VIDEOS.length}</b><span>receitas em vídeo</span></div>`:""}
-    ${LIBRARY.length?`<div class="stat"><b>${LIBRARY.length}</b><span>apostilas extras</span></div>`:`<div class="stat"><b>${BONUSES.length}</b><span>bônus liberados</span></div>`}
+    ${BASICO?"":LIBRARY.length?`<div class="stat"><b>${LIBRARY.length}</b><span>apostilas extras</span></div>`:`<div class="stat"><b>${BONUSES.length}</b><span>bônus liberados</span></div>`}
   </div>
   ${isStandalone()?"":`<div class="install-card" onclick="openInstall()">
     <div class="ic-icon"><img src="/app/icon-192.png" alt=""></div>
@@ -500,9 +521,13 @@ function homeView(){
   <section class="sec">
     <div class="sec-head"><h2>Comece por aqui</h2></div>
     <div class="start-steps">
-      <div class="start-step"><span class="n">1</span><div><b>Abra o mês do seu bebê</b><span>Em Cardápios, toque na idade dele e escolha a semana. Já começou a introdução? Entre no mês em que ele está.</span></div></div>
+${BASICO?`      <div class="start-step"><span class="n">1</span><div><b>Escolha a idade do seu bebê</b><span>Em Receitas, toque na fase dele: são 10 receitinhas para cada idade, do 6º mês aos 2 anos.</span></div></div>
+      <div class="start-step"><span class="n">2</span><div><b>Separe os ingredientes</b><span>Toque em cada ingrediente quando separar e siga o passo a passo com calma.</span></div></div>
+      <div class="start-step"><span class="n">3</span><div><b>Ele recusou? Ofereça de novo</b><span>Guarde as preferidas no coração e volte a oferecer o recusado outro dia.</span></div></div>
+`:`      <div class="start-step"><span class="n">1</span><div><b>Abra o mês do seu bebê</b><span>Em Cardápios, toque na idade dele e escolha a semana. Já começou a introdução? Entre no mês em que ele está.</span></div></div>
       <div class="start-step"><span class="n">2</span><div><b>Faça a feira e o domingo</b><span>A feira vem com as quantidades somadas. No domingo, cozinhe as bases e divida em potinhos.</span></div></div>
       <div class="start-step"><span class="n">3</span><div><b>Ele recusou? Troque</b><span>Toda semana tem trocas prontas da mesma fase. Ofereça o recusado de novo outro dia.</span></div></div>
+`}
     </div>
   </section>
   <section class="sec">
@@ -532,7 +557,11 @@ function homeView(){
     <p class="muted" style="margin:-4px 0 12px;font-size:14px">${esc(MAT_SUB||"")}</p>
     <div class="mat-grid">${MATERIAIS.map(m=>`<a class="mat" href="${m.link}" target="_blank" rel="noopener"><div class="m-img">${m.img?`<img src="https://down-br.img.susercontent.com/file/${m.img}_tn" alt="" loading="lazy" onerror="this.outerHTML='${m.icon}'">`:m.icon}</div><b>${esc(m.nome)}</b><span>${esc(m.uso)}</span></a>`).join("")}</div>
   </section>`:""}
-  ${UPSELL?`<section class="sec">
+  ${BASICO?`<section class="sec"><div class="upgrade">
+    <div class="ug-top"><span class="ug-tag">🔒 PLANO COMPLETO</span><b>Libere tudo o que falta no seu app</b></div>
+    <ul><li>+160 receitinhas extras</li><li>Receitas em vídeo</li><li>Cardápios por idade, semana a semana</li><li>Lista de compras com a feira somada</li><li>Guia de Introdução Alimentar</li><li>Bônus exclusivos e atualizações futuras</li></ul>
+    ${UPGRADE_URL?`<a class="btn" href="${UPGRADE_URL}" target="_blank" rel="noopener">Quero o Plano Completo</a>`:`<p class="ug-sup">Para mudar para o Completo, fale com o suporte${SUPORTE.email?`: <a href="mailto:${SUPORTE.email}">${SUPORTE.email}</a>`:""}.</p>`}
+  </div></section>`:UPSELL?`<section class="sec">
     <div class="upsell" onclick="window.open('${UPSELL.url}','_blank','noopener')"><span class="u-ic">🎬</span><div><b>${esc(UPSELL.chamada)}</b><span>${esc(UPSELL.texto)}</span></div><span class="go">Conhecer</span></div>
   </section>`:""}
   ${ratingView()}`;
@@ -575,7 +604,7 @@ function recipesView(){
     <div class="pills">
       <button class="pill ${state.filter==="todas"?"active":""}" onclick="setFilter('todas')">Todas (${RECIPES.length})</button>
       <button class="pill ${state.filter==="favs"?"active":""}" onclick="setFilter('favs')">❤️ Favoritas (${state.favs.size})</button>
-      <button class="pill pill-vid ${state.filter==="video"?"active":""}" onclick="setFilter('video')">▶ Com vídeo (${RECIPES.filter(r=>r.video).length})</button>
+      ${BASICO?"":`<button class="pill pill-vid ${state.filter==="video"?"active":""}" onclick="setFilter('video')">▶ Com vídeo (${RECIPES.filter(r=>r.video).length})</button>`}
       ${CAT_ORDER.map(k=>`<button class="pill ${state.filter===k?"active":""}" onclick="setFilter('${k}')">${CATS[k].icon} ${CATS[k].label} (${counts[k]||0})</button>`).join("")}
     </div>
   </div>
@@ -607,7 +636,7 @@ function recipeView(){
     </div>
     <div class="kitchen-bar">
       <button class="chip-btn ${state.wake?"on":""}" onclick="toggleWake()">${state.wake?"☀️ Tela sempre ligada":"🌙 Manter tela ligada"}</button>
-      <button class="chip-btn" onclick="addToList('${r._key}')">🛒 Pôr na lista</button>
+      ${BASICO?"":`<button class="chip-btn" onclick="addToList('${r._key}')">🛒 Pôr na lista</button>`}
       ${(done.i.length||done.s.length)?`<button class="chip-btn" onclick="resetDone('${r._key}')">↺ Desmarcar tudo</button>`:""}
     </div>
     <div class="box-label">INGREDIENTES</div>
@@ -850,6 +879,7 @@ function closeSheet(){ document.getElementById("overlay").classList.remove("open
 /* ==================== RENDER ==================== */
 function render(keepScroll){
   const app=document.getElementById("app"); const y=window.scrollY;
+  if(BASICO && BLOQUEADAS.includes(state.route)) state.route="home";
   const r=state.route;
   app.innerHTML = r==="receitas"?recipesView() : r==="receita"?recipeView() : r==="bonus"?bonusView() : r==="videos"?videosView() : r==="cardapios"?cardapiosView() : r==="semana"?semanaView() : r==="substituicoes"?substView() : r==="lista"?listaView() : homeView();
   const tab = r==="receita" ? (BYKEY[state.param]?._src.bonus?"home":"receitas") : r==="bonus" ? "home" : (r==="semana"||r==="substituicoes") ? "cardapios" : r;
