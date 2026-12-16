@@ -1448,31 +1448,67 @@ b.addEventListener("click",function(){v.loop=false;v.currentTime=0;v.muted=false
   <p><strong>Garanta agora</strong> o cardápio completo do seu bebê:</p>
   <span class="arrow-bounce">↓</span>
 </div>
+<link rel="stylesheet" href="planos/planos.css">
 <section class="planos" id="oferta">
-  <div class="plano-recomendado-wrap" id="plano-completo">
-    <span class="plano-rec-badge">🔥 Oferta especial</span>
-    <div class="plano-rec-card">
-      <div class="plano-rec-titulo">PLANO<br>COMPLETO</div>
-      <div class="plano-body">
-        <img src="_ext/raw.githubusercontent.com/zitfuuullg008-debug/harness-ofertas/main/imagens/bebe-comilao/completo-15min.webp" alt="Plano completo: o cardápio e os 7 bônus" loading="lazy" decoding="async" class="mockup-completo" width="700" height="700">
-        <p class="plano-sub">Tudo que você recebe no Plano Completo:</p>
-        <ul class="checklist"><li><span class="check-ico"><svg viewBox="0 0 12 10"><polyline points="1.5,5 4.5,8.5 10.5,1.5" /></svg></span>Cardápio Bebê Comilão completo, com as 365 receitas</li><li><span class="check-ico"><svg viewBox="0 0 12 10"><polyline points="1.5,5 4.5,8.5 10.5,1.5" /></svg></span>+30 Doces Sem Açúcar para o Bebê</li><li><span class="check-ico"><svg viewBox="0 0 12 10"><polyline points="1.5,5 4.5,8.5 10.5,1.5" /></svg></span>+40 Receitas com Frutas por Fase</li><li><span class="check-ico"><svg viewBox="0 0 12 10"><polyline points="1.5,5 4.5,8.5 10.5,1.5" /></svg></span>20 Lanchinhos para Levar na Bolsa</li><li><span class="check-ico"><svg viewBox="0 0 12 10"><polyline points="1.5,5 4.5,8.5 10.5,1.5" /></svg></span>Guia de Primeiros Socorros Alimentares</li><li><span class="check-ico"><svg viewBox="0 0 12 10"><polyline points="1.5,5 4.5,8.5 10.5,1.5" /></svg></span>Guia de Reações e Alergias Alimentares</li><li><span class="check-ico"><svg viewBox="0 0 12 10"><polyline points="1.5,5 4.5,8.5 10.5,1.5" /></svg></span>Planner de Marcos da Introdução Alimentar</li><li><span class="check-ico"><svg viewBox="0 0 12 10"><polyline points="1.5,5 4.5,8.5 10.5,1.5" /></svg></span>+50 Receitas de Continuidade: 2 Anos em Diante</li><li><span class="check-ico"><svg viewBox="0 0 12 10"><polyline points="1.5,5 4.5,8.5 10.5,1.5" /></svg></span>Acesso vitalício</li></ul>
-        <div class="preco-stack">
-          <div class="preco-de">De R$149,00</div>
-          <div class="preco-hoje-label">Seu acesso completo por</div>
-          <div class="preco-valor"><span class="preco-moeda">R$</span><span class="preco-num">27</span><span class="preco-cent">,90</span></div>
-          <p class="preco-ancora">Você economiza R$121,10 e ainda leva 7 bônus, com mais 140 receitas além das 365.</p>
-        </div>
-        <a href="CHECKOUT_FRONT_URL" data-checkout="CHECKOUT_FRONT_URL" class="btn-pulse btn btn-laranja btn-shimmer">GARANTIR MEU ACESSO AGORA</a>
-        <div class="selos">
+  <div class="pl">
+    <div class="pl-grade">
+      <article class="pl-plano pl-plano--basico" aria-labelledby="pl-t-basico">
+        <h2 class="pl-nome" id="pl-t-basico">Plano Básico</h2>
+        <p class="pl-preco"><span class="pl-preco-moeda">R$</span><span class="pl-preco-valor">14</span><span class="pl-preco-cent">,90</span></p>
+        <p class="pl-conteudo" data-item-base>50 Receitinhas para Bebê</p>
+        <ul class="pl-lista">
+          <li>Receitas rápidas</li>
+          <li>Separadas por idade</li>
+          <li>Fáceis de preparar</li>
+          <li>Alimentação saudável</li>
+          <li>Acesso imediato</li>
+        </ul>
+        <button type="button" class="pl-cta pl-cta--sec" data-upgrade aria-haspopup="dialog" aria-controls="upgrade">QUERO O PLANO BÁSICO</button>
+      </article>
+
+      <article class="pl-plano pl-plano--completo" id="plano-completo" aria-labelledby="pl-t-completo">
+        <p class="pl-selo">⭐ MAIS ESCOLHIDO</p>
+        <h2 class="pl-nome" id="pl-t-completo">Plano Completo</h2>
+        <p class="pl-preco"><span class="pl-preco-moeda">R$</span><span class="pl-preco-valor">27</span><span class="pl-preco-cent">,90</span></p>
+        <p class="pl-conteudo">Tudo do Plano Básico +</p>
+        <ul class="pl-lista" data-extras>
+          <li>+160 Receitinhas</li>
+          <li>Receitas em vídeo</li>
+          <li>Lista de compras</li>
+          <li>Cardápios por idade</li>
+          <li>Guia de Introdução Alimentar</li>
+          <li>Atualizações futuras</li>
+          <li>Bônus exclusivos</li>
+        </ul>
+        <a class="pl-cta pl-cta--pri" href="CHECKOUT_COMPLETO_URL" data-checkout="CHECKOUT_COMPLETO_URL">QUERO O PLANO COMPLETO</a>
+      </article>
+    </div>
+    <div class="selos">
           <div class="selo-item"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>Compra 100% segura</div>
           <div class="selo-item"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>Acesso imediato no seu e-mail e WhatsApp</div>
           <div class="selo-item"><svg viewBox="0 0 24 24"><path d="M12 21s7-3.5 7-9V5l-7-2.5L5 5v7c0 5.5 7 9 7 9z" /></svg>Garantia de 30 dias</div>
         </div>
-      </div>
-    </div>
   </div>
 </section>
+
+<dialog class="pl-up" id="upgrade" aria-labelledby="pl-up-titulo" aria-describedby="pl-up-sub">
+  <div class="pl-up-caixa">
+    <button type="button" class="pl-up-fechar" data-fechar aria-label="Fechar">×</button>
+    <h2 class="pl-up-titulo" id="pl-up-titulo">ESPERE! ANTES DE CONTINUAR...</h2>
+    <p class="pl-up-sub" id="pl-up-sub">Por esta única vez, você pode levar o Plano Completo com um desconto exclusivo.</p>
+    <div class="pl-up-preco">
+      <s><span class="pl-sr">De </span>R$ 27,90</s>
+      <p class="pl-preco"><span class="pl-sr">por </span><span class="pl-preco-moeda">R$</span><span class="pl-preco-valor">19</span><span class="pl-preco-cent">,90</span></p>
+    </div>
+    <table class="pl-comp">
+      <caption class="pl-sr">O que cada plano inclui</caption>
+      <thead><tr><th scope="col"><span class="pl-sr">Item</span></th><th scope="col">Básico</th><th scope="col">Completo</th></tr></thead>
+      <tbody data-comparativo></tbody>
+    </table>
+    <a class="pl-cta pl-cta--pri" href="CHECKOUT_COMPLETO_DESCONTO_URL" data-checkout="CHECKOUT_COMPLETO_DESCONTO_URL">SIM! QUERO O PLANO COMPLETO POR R$19,90</a>
+    <a class="pl-up-nao" href="CHECKOUT_BASICO_URL" data-checkout="CHECKOUT_BASICO_URL">NÃO, PREFIRO FICAR COM O PLANO BÁSICO</a>
+  </div>
+</dialog>
 
 <!-- ============ 9 · GARANTIA ============ -->
 <section class="garantia">
@@ -1549,7 +1585,7 @@ b.addEventListener("click",function(){v.loop=false;v.currentTime=0;v.muted=false
   Todos os direitos sobre a obra “Cardápio Bebê Comilão” são reservados, nos termos da Lei nº 9.610/98 (Lei de Direitos Autorais). A reprodução não autorizada desta publicação, no todo ou em parte, por quaisquer meios, constitui violação dos direitos autorais (Art. 184 do Código Penal e Lei 9.610/98), sujeitando os infratores às sanções civis e criminais previstas na legislação aplicável.
 </footer>
 
-<div class="stick" id="stick"><div><b>R$ 27,90</b>Plano completo · vitalício</div><a href="CHECKOUT_FRONT_URL" data-checkout="CHECKOUT_FRONT_URL" class="btn-laranja btn">GARANTIR ACESSO</a></div>
+<div class="stick" id="stick"><div><b>R$ 27,90</b>Plano completo · vitalício</div><a href="CHECKOUT_COMPLETO_URL" data-checkout="CHECKOUT_COMPLETO_URL" class="btn-laranja btn">GARANTIR ACESSO</a></div>
 <script>
 (function(){const t=new Date(),d=String(t.getDate()).padStart(2,'0'),m=String(t.getMonth()+1).padStart(2,'0');document.getElementById('urgencia-txt').textContent='🔥 Oferta especial somente hoje '+d+'/'+m+'/'+t.getFullYear();})();
 </script>
@@ -1641,7 +1677,7 @@ new IntersectionObserver(function(e){s.classList.toggle("no-topo",e[0].isInterse
 <style>.hero h1{font-size:clamp(25px,6.9vw,31px)!important;line-height:1.12!important}.vsl-wrap{max-width:330px!important;width:84%!important}</style>
 </body>
 </html></div></div></div><div class="a-r atomicat-hidden-desktop a-c-cont-167779a a-c-cont a-s-d-9yvo5d"><style></style><div class="a-s-d-lpo2a9 a-e-cont atomicat-heading-title-167779a a-r atomicat-text-167779a atomicat-element-container-167779a a-u-3 atomicat-text" data-hex="7WCKJiu93"><!-- text - 6uywqi --><p class="a-i-e-cont"></p></div></div></div></div></div></div>
-      <script type="text/javascript" defer>document.body.appendChild(Object.assign(document.createElement("script"), {src: "https://cdn.atomicatmedia.net/cdn/a.js?cache=" + Date.now(),async: true,defer: true}));</script><script src="funil/config.js"></script><script src="funil/funil.js"></script><script src="_ext/checkout.atomify.com.br/assets/t.js" async></script><script type="text/javascript" defer>document.body.appendChild(Object.assign(document.createElement("script"), {src: "https://cdn.atomicatmedia.net/cdn/atomicpixel.js?cache=" + Date.now(),async: true,defer: true}));</script><script type="application/json">{"a": "user"}</script><script src="js/bDxafl2761660.js" charset="utf-8" id="a-js" defer></script>
+      <script type="text/javascript" defer>document.body.appendChild(Object.assign(document.createElement("script"), {src: "https://cdn.atomicatmedia.net/cdn/a.js?cache=" + Date.now(),async: true,defer: true}));</script><script src="funil/config.js"></script><script src="funil/funil.js"></script><script src="planos/planos.js"></script><script src="_ext/checkout.atomify.com.br/assets/t.js" async></script><script type="text/javascript" defer>document.body.appendChild(Object.assign(document.createElement("script"), {src: "https://cdn.atomicatmedia.net/cdn/atomicpixel.js?cache=" + Date.now(),async: true,defer: true}));</script><script type="application/json">{"a": "user"}</script><script src="js/bDxafl2761660.js" charset="utf-8" id="a-js" defer></script>
     </body>
     </html>
   

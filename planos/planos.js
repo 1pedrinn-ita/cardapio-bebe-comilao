@@ -1,4 +1,4 @@
-/* Planos: "Quero o Plano Básico" abre o modal de upgrade em vez de ir ao checkout.
+/* Planos (seção de oferta do index.html): "Quero o Plano Básico" abre o modal de upgrade em vez de ir ao checkout.
    Os links dos checkouts são ligados por /funil/funil.js a partir de /funil/config.js. */
 (function () {
   var modal = document.getElementById("upgrade");
@@ -11,10 +11,10 @@
   var extras = document.querySelectorAll("[data-extras] li");
   function linha(texto, noBasico) {
     var tr = document.createElement("tr");
-    tr.innerHTML = '<th scope="row"></th><td></td><td class="sim" aria-label="Incluído">✓</td>';
+    tr.innerHTML = '<th scope="row"></th><td></td><td class="pl-sim" aria-label="Incluído">✓</td>';
     tr.firstChild.textContent = texto;
     var td = tr.children[1];
-    td.className = noBasico ? "sim" : "nao";
+    td.className = noBasico ? "pl-sim" : "pl-nao";
     td.textContent = noBasico ? "✓" : "✕";
     td.setAttribute("aria-label", noBasico ? "Incluído" : "Não incluído");
     corpo.appendChild(tr);

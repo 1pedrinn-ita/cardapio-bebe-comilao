@@ -6,16 +6,15 @@
    ===================================================================== */
 
 window.FUNIL_CHECKOUTS = {
-  CHECKOUT_FRONT_URL: "",          // Oferta principal (index.html)
   CHECKOUT_FRONT_DOWNSELL_URL: "", // /downsell/
   CHECKOUT_UPSELL1_URL: "",        // /upsell1/ (botões "Quero")
   CHECKOUT_DOWNSELL1_URL: "",      // downsell que abre dentro do /upsell1/
   CHECKOUT_UPSELL2_URL: "",        // /upsell2/
   CHECKOUT_UPSELL3_URL: "",        // /upsell3/
   CHECKOUT_BACKREDIRECT_URL: "",   // /back-redirect/
-  CHECKOUT_BASICO_URL: "",            // /planos/ (Plano Básico, R$ 14,90)
-  CHECKOUT_COMPLETO_URL: "",          // /planos/ (Plano Completo, R$ 27,90)
-  CHECKOUT_COMPLETO_DESCONTO_URL: ""  // /planos/ (upgrade do modal, R$ 19,90)
+  CHECKOUT_BASICO_URL: "",            // index.html: Plano Básico (R$ 14,90)
+  CHECKOUT_COMPLETO_URL: "",          // index.html: Plano Completo (R$ 27,90) e barra fixa
+  CHECKOUT_COMPLETO_DESCONTO_URL: ""  // index.html: modal de upgrade (R$ 19,90)
 };
 
 /* Conteúdo das páginas novas. Troque os textos entre colchetes.
