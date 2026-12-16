@@ -403,7 +403,7 @@ img{display:block}
 /* ==================== CONFIG ==================== */
 const CATS = {"m6":{"label":"6 a 7 meses","icon":"🥄","bg":"#FBEADC"},"m8":{"label":"8 a 9 meses","icon":"🥕","bg":"#F6ECD3"},"m10":{"label":"10 a 11 meses","icon":"🍳","bg":"#E2EEE0"},"m12":{"label":"12 a 18 meses","icon":"🍽️","bg":"#E0EAF1"},"m18":{"label":"18 a 24 meses","icon":"🧒","bg":"#F5E1E7"}};            /* categorias do produto principal (config.json) */
 const CAT_ORDER = Object.keys(CATS);
-const UPSELL = {"url":"/upsell1","nome":"Cozinha do Bebê em Vídeo","chamada":"Quer fazer as papinhas junto com a Mari, em vídeo?","texto":"Conheça a Cozinha do Bebê em Vídeo: receitas de papinha e comidinha de bebê em vídeo, do começo ao fim."};        /* null ou {url, nome, chamada, texto} */
+const UPSELL = {"url":"/upsell1","nome":"Cozinha do Bebê em Vídeo","chamada":"Quer fazer as papinhas junto com a Lívia, em vídeo?","texto":"Conheça a Cozinha do Bebê em Vídeo: receitas de papinha e comidinha de bebê em vídeo, do começo ao fim."};        /* null ou {url, nome, chamada, texto} */
 const CATS_HOJE = ["m6","m8","m10","m12","m18"];
 const SUPORTE = {"email":"centralcozinhadobebe@gmail.com","whatsapp":""};      /* {email, whatsapp} — o que estiver vazio não aparece */  /* categorias usadas na "Sugestão de hoje" */
 /* ==================== PLANO BÁSICO ====================
@@ -499,7 +499,7 @@ function homeView(){
   <section class="hello">
     <div class="eyebrow">${hi} 👋</div>
     <h1>O que o seu bebê vai <em>comer</em> hoje?</h1>
-    <p>Receitas por idade, explicadas com calma, do jeitinho que a Mari ensina.</p>
+    <p>Receitas por idade, explicadas com calma, do jeitinho que a Lívia ensina.</p>
   </section>
   ${HAS_PLANO?`<div class="mes-cta" onclick="go('cardapios')"><span class="mc-ic">🗓️</span><div><b>Cardápio do mês do seu bebê</b><span>${PLANO.length} semanas prontas, do 6º mês aos 2 anos, com a feira somada.</span></div><span class="go">Abrir</span></div>`:""}
   <div class="big-search" onclick="go('receitas')"><span>🔍</span><input readonly placeholder="Buscar receita ou ingrediente (ex.: frango)" onfocus="this.blur();go('receitas');setTimeout(()=>keepFocus('q'),60)"></div>
@@ -646,7 +646,7 @@ function recipeView(){
     <div class="box-label">MODO DE PREPARO</div>
     <p class="hint">Toque no passo quando terminar, para não se perder.</p>
     <ol class="steps">${r.steps.map((x,i)=>`<li class="${done.s.includes(i)?"done":""}" onclick="mark('${r._key}','s',${i})"><span class="sn">${done.s.includes(i)?"✓":i+1}</span><span>${esc(x)}</span></li>`).join("")}</ol>
-    ${r.tip?`<div class="tip"><span class="ti">💡</span><p><b>Dica da Mari:</b> ${esc(r.tip)}</p></div>`:""}
+    ${r.tip?`<div class="tip"><span class="ti">💡</span><p><b>Dica da Lívia:</b> ${esc(r.tip)}</p></div>`:""}
     ${r.alerta?`<div class="alert"><span>⚠️</span><span>${esc(r.alerta)}</span></div>`:""}
     <div class="r-actions">
       <button class="btn ghost" onclick="shareRecipe('${r._key}')">📤 Compartilhar</button>

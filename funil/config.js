@@ -42,7 +42,7 @@ window.FUNIL_OFERTAS = {
     recusa_vai_para: "/upsell2",
     eyebrow: "Espera! Condição única, só nesta tela",
     titulo: "Leve as receitas em vídeo por menos",
-    subtitulo: "As mesmas 120 receitas em vídeo, passo a passo com a Mari. Esse valor não aparece de novo.",
+    subtitulo: "As mesmas 120 receitas em vídeo, passo a passo com a Lívia. Esse valor não aparece de novo.",
     imagem: "/upsell1/mockup.webp",
     imagem_alt: "Cozinha do Bebê em Vídeo no celular",
     preco_de: "R$ 17,90",
