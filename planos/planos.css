@@ -1,12 +1,17 @@
 /* Planos Básico x Completo + modal de upgrade (seção de oferta do index.html).
    Tudo com prefixo pl- para não colidir com o CSS da página. Layout por container query:
    empilhado na coluna estreita da página, lado a lado se um dia o espaço passar de 720px. */
+/* Fontes: Poppins (títulos, preços, selo, botões) e Inter (texto), arquivos locais em /_ext */
+@font-face{font-family:"Inter";font-style:normal;font-weight:400 700;font-display:swap;src:url(../_ext/fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Poppins";font-style:normal;font-weight:600;font-display:swap;src:url(../_ext/fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFQ.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Poppins";font-style:normal;font-weight:700;font-display:swap;src:url(../_ext/fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLCz7Z1xlFQ.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Poppins";font-style:normal;font-weight:800;font-display:swap;src:url(../_ext/fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLDD4Z1xlFQ.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 .pl,.pl-up{
   --pl-creme:#FFF6EA; --pl-creme-2:#FBEBD6; --pl-linha:#EAD7C0;
   --pl-tinta:#24150D; --pl-tinta-2:#3A2518; --pl-suave:#6B5546;
   --pl-abobora:#FF7A2B; --pl-abobora-2:#FF9A4D; --pl-mel:#FFD35C; --pl-verde:#1C7F52;
-  --pl-titulo:"Bricolage Grotesque","Plus Jakarta Sans",system-ui,sans-serif;
-  font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--pl-tinta);
+  --pl-titulo:"Poppins",system-ui,sans-serif; --pl-texto:"Inter",system-ui,sans-serif;
+  font-family:var(--pl-texto);font-weight:400;color:var(--pl-tinta);
 }
 .pl *,.pl-up *{box-sizing:border-box}
 .pl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -19,9 +24,9 @@
 .pl-plano--completo{order:-1;margin-top:14px;scroll-margin-top:28px;color:var(--pl-creme);background:linear-gradient(165deg,var(--pl-tinta-2),var(--pl-tinta) 60%);
   box-shadow:0 0 0 2px var(--pl-abobora),0 26px 60px -18px rgba(255,122,43,.55)}
 .pl-nome{margin:0;font:800 22px/1.15 var(--pl-titulo);letter-spacing:-.01em}
-.pl-conteudo{margin:18px 0 12px;font-weight:800;font-size:17px;line-height:1.3}
+.pl-conteudo{margin:18px 0 12px;font-weight:700;font-size:17px;line-height:1.3}
 .pl-plano--completo .pl-conteudo{color:var(--pl-mel)}
-.pl-selo{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);margin:0;white-space:nowrap;font-size:12.5px;font-weight:800;letter-spacing:.08em;
+.pl-selo{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);margin:0;white-space:nowrap;font-family:var(--pl-titulo);font-size:12.5px;font-weight:700;letter-spacing:.08em;
   color:var(--pl-tinta);background:var(--pl-mel);padding:7px 16px;border-radius:99px;box-shadow:0 6px 16px rgba(255,211,92,.45)}
 
 /* preço */
@@ -34,7 +39,7 @@
 
 /* listas */
 .pl-lista{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:10px}
-.pl-lista li{position:relative;margin:0;padding-left:30px;font-size:15px;line-height:1.45}
+.pl-lista li{position:relative;margin:0;padding-left:30px;font-size:15px;font-weight:500;line-height:1.45}
 .pl-lista li:before{content:"";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;
   background:var(--pl-verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M1.5 5l3 3.5 6-7' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat}
 .pl-plano--completo .pl-lista li{color:#F6E9DA}
@@ -42,7 +47,7 @@
 
 /* botões */
 .pl-cta{display:block;width:100%;margin-top:auto;padding:18px 20px;border-radius:16px;border:0;cursor:pointer;text-align:center;text-decoration:none;
-  font:800 16px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.02em;transition:transform .15s,box-shadow .2s,background-color .2s,color .2s}
+  font:700 16px/1.2 var(--pl-titulo);letter-spacing:.02em;transition:transform .15s,box-shadow .2s,background-color .2s,color .2s}
 .pl-cta:active{transform:scale(.98)}
 .pl-cta:focus-visible,.pl-up-nao:focus-visible,.pl-up-fechar:focus-visible{outline:3px solid var(--pl-abobora);outline-offset:3px}
 .pl-cta--pri{position:relative;overflow:hidden;color:var(--pl-tinta);background:linear-gradient(180deg,var(--pl-abobora-2),var(--pl-abobora));
@@ -69,16 +74,16 @@ html:has(.pl-up[open]){overflow:hidden}
 
 .pl-comp{width:100%;margin:0 0 22px;border-collapse:separate;border-spacing:0;font-size:14px;line-height:1.3;text-align:left}
 .pl-comp th,.pl-comp td{padding:8px 6px;border-bottom:1px solid var(--pl-linha)}
-.pl-comp thead th{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--pl-suave);text-align:center;border-bottom:0}
-.pl-comp tbody th{font-weight:600}
-.pl-comp td{width:62px;text-align:center;font-weight:800;font-size:16px}
+.pl-comp thead th{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pl-suave);text-align:center;border-bottom:0}
+.pl-comp tbody th{font-weight:500}
+.pl-comp td{width:62px;text-align:center;font-weight:700;font-size:16px}
 .pl-comp td:last-child,.pl-comp thead th:last-child{background:#FFE3CC}
 .pl-comp thead th:last-child{color:var(--pl-tinta);border-radius:14px 14px 0 0}
 .pl-comp tbody tr:last-child td:last-child{border-radius:0 0 14px 14px}
 .pl-comp tbody tr:last-child th,.pl-comp tbody tr:last-child td{border-bottom:0}
 .pl-comp .pl-sim{color:var(--pl-verde)}
 .pl-comp .pl-nao{color:#B4A091}
-.pl-up-nao{display:inline-block;margin-top:14px;padding:10px;font-size:13px;font-weight:700;letter-spacing:.03em;color:var(--pl-suave)}
+.pl-up-nao{display:inline-block;margin-top:14px;padding:10px;font-size:13px;font-weight:600;letter-spacing:.03em;color:var(--pl-suave)}
 
 /* animações */
 @keyframes pl-entra{from{opacity:0;transform:translateY(16px) scale(.97)}}
