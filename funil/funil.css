@@ -213,3 +213,11 @@ html.funil-trava,html.funil-trava body{overflow:hidden}
 .aviso b{color:#fff}
 @media (min-width:700px){.inclui{grid-template-columns:1fr 1fr}.capa{width:230px}}
 @media (max-width:359px){.vs{grid-template-columns:1fr}}
+/* faixa de vídeos rolando devagar na horizontal (upsell 1) */
+.vids:has(.vids-trilho){display:block;overflow:hidden;scroll-snap-type:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.vids:has(.vids-trilho):before,.vids:has(.vids-trilho):after{display:none}
+.vids-trilho{display:flex;width:max-content;animation:vids-rola 70s linear infinite}
+.vids-trilho .vid{margin-right:12px}
+.vids:hover .vids-trilho{animation-play-state:paused}
+@keyframes vids-rola{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.vids:has(.vids-trilho){overflow-x:auto}}
