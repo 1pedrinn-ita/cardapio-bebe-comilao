@@ -22,6 +22,16 @@
   linha(base, true);
   extras.forEach(function (li) { linha(li.textContent, false); });
 
+  /* no card do Básico, o que ele NÃO tem (mesmos itens do Completo), com X vermelho */
+  var faltam = document.querySelector("[data-faltam]");
+  if (faltam) extras.forEach(function (li) {
+    var item = document.createElement("li");
+    item.className = "pl-falta";
+    item.innerHTML = '<span class="pl-sr">Não inclui: </span>';
+    item.appendChild(document.createTextNode(li.textContent));
+    faltam.appendChild(item);
+  });
+
   abrir.addEventListener("click", function () { modal.showModal(); });
   modal.querySelector("[data-fechar]").addEventListener("click", function () { modal.close(); });
   /* clique fora do cartão (no fundo escuro) fecha */
