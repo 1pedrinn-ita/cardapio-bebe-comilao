@@ -12,10 +12,83 @@
 <link rel="stylesheet" href="/marca/marca.css">
 <link rel="icon" href="/marca/icone.svg" type="image/svg+xml">
 <script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-subids="" async defer></script>
+<style>
+.ob{padding:34px 0 56px;text-align:center;background:radial-gradient(120% 60% at 50% 0,#5a3015 0,var(--bg) 70%)}
+.ob .wrap{max-width:560px}
+.ok{width:86px;height:86px;margin:6px auto 18px;border-radius:50%;background:var(--green);display:grid;place-items:center;
+  box-shadow:0 0 0 10px rgba(45,157,107,.18),0 14px 40px rgba(0,0,0,.35);animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
+.ok svg{width:44px;height:44px;stroke:#fff;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:tick .45s .35s ease-out forwards}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes tick{to{stroke-dashoffset:0}}
+.ob h1{margin:14px 0 10px}
+.ob .lead{max-width:440px;margin:0 auto 26px}
+.bloco{background:var(--cream);color:var(--ink);border-radius:var(--r);padding:24px 20px;margin:0 0 18px;text-align:left;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.bloco h2{font-size:24px;margin:0 0 4px;color:var(--ink)}
+.bloco .sub{font-size:14.5px;color:#7a5a45;margin:0 0 18px}
+.passos{list-style:none;display:grid;gap:14px}
+.passos li{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start}
+.passos .n{width:38px;height:38px;border-radius:50%;background:var(--orange);color:#fff;font:800 17px/38px "Plus Jakarta Sans",sans-serif;text-align:center}
+.passos b{display:block;font-size:16px;margin:2px 0 3px}
+.passos p{font-size:14.5px;color:#6b4c38;line-height:1.5}
+.livia{display:grid;grid-template-columns:84px 1fr;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:0 0 18px;text-align:left}
+.livia img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--orange)}
+.livia q{display:block;font-size:15px;line-height:1.55;color:#fff;quotes:"“" "”"}
+.livia small{display:block;margin-top:8px;font-size:13px;color:var(--orange2);font-weight:700}
+.gar{display:flex;gap:14px;align-items:center;border:1.5px dashed rgba(255,193,90,.55);border-radius:var(--r);padding:16px 18px;text-align:left;margin:0 0 22px}
+.gar .ic{font-size:34px;flex:none}
+.gar p{font-size:14.5px;color:var(--muted)}
+.gar b{color:#fff}
+.ajuda{font-size:14px;color:var(--muted)}
+.rod{margin-top:30px;font-size:12px;color:rgba(255,255,255,.45)}
+@media (min-width:768px){
+  .ob{padding:56px 0 80px}
+  .bloco{padding:30px 32px}
+}
+</style>
 </head>
 <body>
-<main class="hero funil-pagina funil-obrigado"><div class="wrap"><div class="marca-topo"><span class="marca"><img src="/marca/icone.svg" alt="" width="30" height="30"><span>Cozinha <i>do</i> Bebê</span></span></div><div data-obrigado><h1 data-c="titulo"></h1><p class="lead" data-c="texto"></p></div></div></main>
-<script src="/funil/config.js"></script>
-<script src="/funil/funil.js"></script>
+<main class="ob">
+  <div class="wrap">
+    <div class="marca-topo"><span class="marca"><img src="/marca/icone.svg" alt="" width="30" height="30"><span>Cozinha <i>do</i> Bebê</span></span></div>
+
+    <div class="ok"><svg viewBox="0 0 48 48"><path d="M12 25l8 8 16-18"/></svg></div>
+    <span class="chip"><span class="dot"></span>PEDIDO CONFIRMADO</span>
+    <h1>Bem-vinda à <em>Cozinha do Bebê</em>! 💛</h1>
+    <p class="lead">Sua compra foi concluída. Agora é só abrir o seu acesso e começar: <strong>a primeira receitinha já pode sair hoje</strong>.</p>
+
+    <section class="bloco">
+      <h2>Onde está o seu acesso</h2>
+      <p class="sub">Leva só 1 minuto.</p>
+      <ol class="passos">
+        <li><span class="n">1</span><div><b>Abra o seu e-mail</b><p>Mandamos o link de cada produto que você comprou para o e-mail usado na compra. Procure por “Cozinha do Bebê”.</p></div></li>
+        <li><span class="n">2</span><div><b>Não achou? Olhe em Spam e Promoções</b><p>No Gmail, a aba Promoções costuma esconder o e-mail. Achou lá? Marque como “Não é spam” para receber as novidades.</p></div></li>
+        <li><span class="n">3</span><div><b>Salve na tela inicial do celular</b><p>Abra o link no celular e toque em <b style="display:inline">Compartilhar</b> (iPhone) ou nos <b style="display:inline">3 pontinhos</b> (Android) e escolha “Adicionar à tela inicial”. Fica igual a um aplicativo.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="bloco">
+      <h2>Seu primeiro dia</h2>
+      <p class="sub">Para começar sem complicar.</p>
+      <ol class="passos">
+        <li><span class="n">1</span><div><b>Escolha a idade do seu bebê</b><p>As receitas e os cardápios já estão separados por fase, do 6º mês aos 2 anos.</p></div></li>
+        <li><span class="n">2</span><div><b>Faça uma receita só</b><p>Comece pela mais simples da fase. Não precisa montar a semana inteira hoje.</p></div></li>
+        <li><span class="n">3</span><div><b>Ofereça com calma e repita</b><p>Se ele recusar, tudo bem. Ofereça de novo em outro dia: o paladar do bebê aprende com a repetição.</p></div></li>
+      </ol>
+    </section>
+
+    <div class="livia">
+      <img src="/marca/chef-livia.webp" alt="Lívia Souza" width="84" height="84">
+      <div><q>Respira. Você não precisa acertar tudo no primeiro dia. Cozinhar para o bebê é aprender junto com ele, e agora você tem tudo à mão. Estou com você nessa.</q><small>Lívia Souza · Cozinha do Bebê</small></div>
+    </div>
+
+    <div class="gar">
+      <span class="ic">🛡️</span>
+      <p><b>Você tem 30 dias de garantia.</b> Se não gostar, é só responder o e-mail da compra pedindo o reembolso. Sem perguntas.</p>
+    </div>
+
+    <p class="ajuda">Ficou com alguma dúvida? Responda o e-mail de acesso que a gente te ajuda.</p>
+    <p class="rod">© Cozinha do Bebê</p>
+  </div>
+</main>
 </body>
 </html>
