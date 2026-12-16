@@ -35,3 +35,10 @@ body{font-family:"Inter",system-ui,sans-serif;background:#FFF8F1;color:#3B1D0B;l
 .nota.dica{background:#FFF1DC}.nota.alerta{background:#FDE7E4}
 .rodape{text-align:center;font-size:12.5px;color:#a07a5e;margin-top:30px}
 .rodape a{color:#C2652E;font-weight:700}
+/* combo: lista dos 4 livros */
+.livros{display:grid;gap:12px;margin-top:18px}
+.livro{display:flex;align-items:center;gap:14px;background:#fff;border-radius:18px;padding:12px;text-decoration:none;color:inherit;box-shadow:0 6px 16px -12px rgba(90,40,10,.45)}
+.livro img{width:84px;height:84px;flex:none;object-fit:contain}
+.livro b{display:block;font:800 17px/1.15 "Poppins",sans-serif}
+.livro span{display:block;font-size:13px;color:#9a6a4a;margin-top:3px}
+.livro i{margin-left:auto;font-style:normal;font-weight:800;color:#fff;background:var(--cor);border-radius:12px;padding:10px 12px;font-size:13px;white-space:nowrap}
