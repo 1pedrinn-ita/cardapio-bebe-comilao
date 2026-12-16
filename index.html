@@ -1451,7 +1451,7 @@ b.addEventListener("click",function(){v.loop=false;v.currentTime=0;v.muted=false
 <link rel="stylesheet" href="planos/planos.css">
 <section class="planos" id="oferta">
   <div class="pl">
-    <div class="pl-grade">
+    <div class="pl-grade" id="planos">
       <article class="pl-plano pl-plano--basico" aria-labelledby="pl-t-basico">
         <h2 class="pl-nome" id="pl-t-basico">Plano Básico</h2>
         <p class="pl-preco"><span class="pl-preco-moeda">R$</span><span class="pl-preco-valor">14</span><span class="pl-preco-cent">,90</span></p>
@@ -1587,7 +1587,7 @@ b.addEventListener("click",function(){v.loop=false;v.currentTime=0;v.muted=false
   Todos os direitos sobre a obra “Cardápio Bebê Comilão” são reservados, nos termos da Lei nº 9.610/98 (Lei de Direitos Autorais). A reprodução não autorizada desta publicação, no todo ou em parte, por quaisquer meios, constitui violação dos direitos autorais (Art. 184 do Código Penal e Lei 9.610/98), sujeitando os infratores às sanções civis e criminais previstas na legislação aplicável.
 </footer>
 
-<div class="stick" id="stick"><div><b>R$ 27,90</b>Plano completo · vitalício</div><a href="CHECKOUT_COMPLETO_URL" data-checkout="CHECKOUT_COMPLETO_URL" class="btn-laranja btn">GARANTIR ACESSO</a></div>
+<div class="stick" id="stick"><div><b>R$ 27,90</b>Plano completo · vitalício</div><a href="#planos" class="btn-laranja btn">GARANTIR ACESSO</a></div>
 <script>
 (function(){const t=new Date(),d=String(t.getDate()).padStart(2,'0'),m=String(t.getMonth()+1).padStart(2,'0');document.getElementById('urgencia-txt').textContent='🔥 Oferta especial somente hoje '+d+'/'+m+'/'+t.getFullYear();})();
 </script>

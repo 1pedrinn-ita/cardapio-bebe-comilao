@@ -124,6 +124,30 @@ details p{padding:0 16px 16px;color:#6b5547;font-size:14.5px}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
 .rv.in{opacity:1;transform:none}
 body.wait .gate{display:none!important}
+/* ===== Back redirect dos upsells (funil/voltar.js) ===== */
+.fv{margin:auto;padding:14px;width:100%;max-width:440px;border:0;background:none;color:#fff;overflow:visible}
+.fv::backdrop{background:rgba(20,9,3,.82);backdrop-filter:blur(6px)}
+.fv[open]{animation:fv-entra .32s cubic-bezier(.2,.9,.3,1.2)}
+.fv[open]::backdrop{animation:fv-fundo .25s ease}
+@keyframes fv-entra{from{opacity:0;transform:translateY(18px) scale(.96)}}
+@keyframes fv-fundo{from{opacity:0}}
+html:has(.fv[open]){overflow:hidden}
+.fv-caixa{position:relative;text-align:center;padding:34px 22px 18px;border-radius:24px;border:1px solid rgba(255,193,90,.35);
+  background:radial-gradient(120% 60% at 50% 0,rgba(234,155,38,.22),transparent 70%),linear-gradient(180deg,var(--card),var(--bg));
+  box-shadow:0 30px 70px -20px rgba(0,0,0,.75)}
+.fv-ico{position:absolute;top:-26px;left:50%;transform:translateX(-50%);width:52px;height:52px;display:grid;place-items:center;font-size:26px;
+  border-radius:50%;background:var(--bg);border:2px solid var(--orange)}
+.fv-titulo{font-family:"Playfair Display",Georgia,serif;font-size:clamp(21px,5.6vw,25px);font-weight:900;line-height:1.18;margin-bottom:14px}
+.fv-caixa p{font-size:15px;line-height:1.5;color:var(--muted);margin-bottom:10px}
+.fv-sim{display:block;width:100%;margin-top:18px;padding:17px 14px;border:0;border-radius:16px;cursor:pointer;
+  font:800 16px/1.25 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.01em;color:#fff;
+  background:linear-gradient(180deg,var(--green),var(--green2));box-shadow:0 12px 26px -8px rgba(45,157,107,.7),inset 0 1px 0 rgba(255,255,255,.25)}
+.fv-sim:hover{filter:brightness(1.06)}
+.fv-nao{display:block;margin:14px auto 0;padding:8px 10px;border:0;background:none;cursor:pointer;
+  font:600 13.5px/1.3 "Plus Jakarta Sans",system-ui,sans-serif;color:rgba(255,255,255,.55);text-decoration:underline;text-underline-offset:3px}
+.fv-nao:hover{color:rgba(255,255,255,.8)}
+.fv :focus-visible{outline:3px solid var(--orange2);outline-offset:3px}
+
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 @media (min-width:700px){.wrap{max-width:560px}}
 /* vídeos das receitas (seção escura: continua o topo e emenda na faixa dos números) */

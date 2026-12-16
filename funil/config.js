@@ -13,7 +13,7 @@ window.FUNIL_CHECKOUTS = {
   CHECKOUT_UPSELL3_URL: "",        // /upsell3/
   CHECKOUT_BACKREDIRECT_URL: "",   // /back-redirect/
   CHECKOUT_BASICO_URL: "",            // index.html: Plano Básico (R$ 14,90)
-  CHECKOUT_COMPLETO_URL: "",          // index.html: Plano Completo (R$ 27,90) e barra fixa
+  CHECKOUT_COMPLETO_URL: "",          // index.html: Plano Completo (R$ 27,90)
   CHECKOUT_COMPLETO_DESCONTO_URL: ""  // index.html: modal de upgrade (R$ 19,90)
 };
 

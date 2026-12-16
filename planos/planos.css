@@ -21,6 +21,8 @@
 .pl-grade{display:grid;gap:26px}
 .pl-plano{position:relative;display:flex;flex-direction:column;border-radius:24px;padding:30px 22px 22px;transition:transform .25s,box-shadow .25s}
 .pl-plano--basico{background:#fff;border:1px solid var(--pl-linha);box-shadow:0 1px 2px rgba(36,21,13,.06),0 12px 32px -12px rgba(36,21,13,.22)}
+/* destino do "GARANTIR ACESSO" da barra fixa: folga para o selo "MAIS ESCOLHIDO" que sai acima do card */
+#planos{scroll-margin-top:16px}
 .pl-plano--completo{order:-1;margin-top:14px;scroll-margin-top:28px;color:var(--pl-creme);background:linear-gradient(165deg,var(--pl-tinta-2),var(--pl-tinta) 60%);
   box-shadow:0 0 0 2px var(--pl-abobora),0 26px 60px -18px rgba(255,122,43,.55)}
 .pl-nome{margin:0;font:800 22px/1.15 var(--pl-titulo);letter-spacing:-.01em}
