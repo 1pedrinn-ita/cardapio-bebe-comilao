@@ -12,7 +12,10 @@ window.FUNIL_CHECKOUTS = {
   CHECKOUT_DOWNSELL1_URL: "",      // downsell que abre dentro do /upsell1/
   CHECKOUT_UPSELL2_URL: "",        // /upsell2/
   CHECKOUT_UPSELL3_URL: "",        // /upsell3/
-  CHECKOUT_BACKREDIRECT_URL: ""    // /back-redirect/
+  CHECKOUT_BACKREDIRECT_URL: "",   // /back-redirect/
+  CHECKOUT_BASICO_URL: "",            // /planos/ (Plano Básico, R$ 14,90)
+  CHECKOUT_COMPLETO_URL: "",          // /planos/ (Plano Completo, R$ 27,90)
+  CHECKOUT_COMPLETO_DESCONTO_URL: ""  // /planos/ (upgrade do modal, R$ 19,90)
 };
 
 /* Conteúdo das páginas novas. Troque os textos entre colchetes.

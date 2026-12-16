@@ -1,0 +1,123 @@
+/* Planos · Cardápio Bebê Comilão (mobile first) */
+:root{
+  --creme:#FFF6EA; --creme-2:#FBEBD6; --linha:#EAD7C0;
+  --tinta:#24150D; --tinta-2:#3A2518; --suave:#6B5546; --suave-esc:#D9C6B4;
+  --abobora:#FF7A2B; --abobora-2:#FF9A4D; --mel:#FFD35C;
+  --verde:#1C7F52; --verde-claro:#86E0AE;
+  --r:24px; --sombra:0 1px 2px rgba(36,21,13,.06),0 12px 32px -12px rgba(36,21,13,.22);
+  --titulo:"Bricolage Grotesque","Plus Jakarta Sans",system-ui,sans-serif;
+}
+*,*:before,*:after{box-sizing:border-box}
+body{margin:0;font:500 16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--tinta);-webkit-font-smoothing:antialiased;
+  background:radial-gradient(90% 50% at 50% 0,#FFE6C8 0,transparent 70%),var(--creme);min-height:100vh}
+h1,h2,p,ul{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* topo */
+.pl{max-width:980px;margin:0 auto;padding:40px 18px 64px}
+.pl-topo{text-align:center;margin-bottom:34px}
+.pl-marca{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);
+  padding:6px 14px;border:1px solid var(--linha);border-radius:99px;background:rgba(255,255,255,.6)}
+.pl-topo h1{font:800 clamp(30px,8vw,44px)/1.05 var(--titulo);letter-spacing:-.02em;margin-top:14px}
+
+/* cards */
+.pl-grade{display:grid;gap:26px}
+.plano{position:relative;display:flex;flex-direction:column;border-radius:var(--r);padding:30px 24px 24px;
+  animation:sobe .6s cubic-bezier(.2,.7,.2,1) both;transition:transform .25s,box-shadow .25s}
+.plano--basico{background:#fff;border:1px solid var(--linha);box-shadow:var(--sombra)}
+.plano--completo{order:-1;background:linear-gradient(165deg,var(--tinta-2),var(--tinta) 60%);color:var(--creme);
+  box-shadow:0 0 0 2px var(--abobora),0 26px 60px -18px rgba(255,122,43,.55);animation-delay:.08s;margin-top:14px}
+.plano-nome{font:800 22px/1.15 var(--titulo)}
+.plano-conteudo{font-weight:800;font-size:17px;margin:18px 0 12px}
+.plano--completo .plano-conteudo{color:var(--mel)}
+
+.selo{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);white-space:nowrap;font-size:12.5px;font-weight:800;letter-spacing:.08em;
+  color:var(--tinta);background:var(--mel);padding:7px 16px;border-radius:99px;box-shadow:0 6px 16px rgba(255,211,92,.45)}
+
+/* preço */
+.preco{display:flex;align-items:flex-start;font-family:var(--titulo);font-weight:800;line-height:1;margin-top:12px;letter-spacing:-.02em}
+.preco-moeda{font-size:20px;margin:8px 4px 0 0}
+.preco-valor{font-size:60px}
+.preco-cent{font-size:26px;margin-top:6px}
+.plano--basico .preco{color:var(--tinta-2)}
+.plano--completo .preco{color:var(--abobora-2)}
+
+/* listas */
+.lista{list-style:none;padding:0;display:grid;gap:10px;margin-bottom:26px}
+.lista li{position:relative;padding-left:30px;font-size:15px}
+.lista li:before{content:"";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;
+  background:var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M1.5 5l3 3.5 6-7' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat}
+.plano--completo .lista li{color:#F6E9DA}
+.plano--completo .lista li:before{background-color:var(--abobora);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 2v8M2 6h8' fill='none' stroke='%2324150D' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E")}
+
+/* botões */
+.cta{display:block;width:100%;margin-top:auto;padding:18px 20px;border-radius:16px;border:0;cursor:pointer;text-align:center;text-decoration:none;
+  font:800 16px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.02em;transition:transform .15s,box-shadow .2s,background-color .2s,color .2s}
+.cta:active{transform:scale(.98)}
+.cta:focus-visible,.up-nao:focus-visible,.up-fechar:focus-visible{outline:3px solid var(--abobora);outline-offset:3px}
+.cta--pri{position:relative;overflow:hidden;color:var(--tinta);background:linear-gradient(180deg,var(--abobora-2),var(--abobora));
+  box-shadow:0 10px 24px -8px rgba(255,122,43,.8),inset 0 1px 0 rgba(255,255,255,.45)}
+.cta--pri:after{content:"";position:absolute;inset:0 auto 0 -40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:skewX(-18deg);animation:brilho 4s 1.2s infinite}
+.cta--sec{color:var(--tinta);background:transparent;box-shadow:inset 0 0 0 2px var(--tinta)}
+
+/* modal de upgrade */
+.up{width:min(560px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0;border:0;border-radius:28px;background:var(--creme);color:var(--tinta);
+  box-shadow:0 40px 90px -20px rgba(0,0,0,.55);overflow:auto;overscroll-behavior:contain}
+.up[open]{animation:entra .32s cubic-bezier(.2,.8,.2,1)}
+.up::backdrop{background:rgba(36,21,13,.62);backdrop-filter:blur(4px)}
+.up[open]::backdrop{animation:esmaece .3s ease}
+html:has(.up[open]){overflow:hidden}
+.up-caixa{position:relative;padding:34px 22px 22px;text-align:center;border-top:8px solid var(--abobora)}
+.up-fechar{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--suave);font-size:28px;line-height:1;cursor:pointer}
+.up-titulo{font:800 clamp(24px,6.6vw,30px)/1.1 var(--titulo);letter-spacing:-.01em;padding:0 22px}
+.up-sub{color:var(--suave);margin-top:10px;font-size:15.5px}
+.up-preco{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px 0 20px}
+.up-preco s{font-weight:700;font-size:18px;color:var(--suave);text-decoration-color:#C2410C;text-decoration-thickness:2px}
+.up-preco .preco{margin:0;color:#C2410C}
+.up-preco .preco-valor{font-size:64px}
+
+.comp{width:100%;border-collapse:separate;border-spacing:0;margin-bottom:22px;font-size:14px;line-height:1.3;text-align:left}
+.comp th,.comp td{padding:8px 6px;border-bottom:1px solid var(--linha)}
+.comp thead th{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);text-align:center;border-bottom:0}
+.comp tbody th{font-weight:600}
+.comp td{width:62px;text-align:center;font-weight:800;font-size:16px}
+.comp td:last-child,.comp thead th:last-child{background:#FFE3CC}
+.comp thead th:last-child{color:var(--tinta);border-radius:14px 14px 0 0}
+.comp tbody tr:last-child td:last-child{border-radius:0 0 14px 14px}
+.comp tbody tr:last-child th,.comp tbody tr:last-child td{border-bottom:0}
+.comp .sim{color:var(--verde)}
+.comp .nao{color:#B4A091}
+
+.up-nao{display:inline-block;margin-top:14px;padding:10px;font-size:13px;font-weight:700;letter-spacing:.03em;color:var(--suave)}
+
+/* animações */
+@keyframes sobe{from{opacity:0;transform:translateY(18px)}}
+@keyframes entra{from{opacity:0;transform:translateY(16px) scale(.97)}}
+@keyframes esmaece{from{opacity:0}}
+@keyframes brilho{0%{left:-40%}35%,100%{left:130%}}
+
+/* tablet e desktop */
+@media (min-width:760px){
+  .pl{padding:64px 28px 90px}
+  .pl-topo{margin-bottom:52px}
+  .pl-grade{grid-template-columns:1fr 1.08fr;align-items:center;gap:28px;max-width:860px;margin:0 auto}
+  .plano{padding:36px 30px 30px}
+  .plano--completo{order:0;margin-top:0;padding-top:44px}
+  .plano--basico{min-height:88%}
+  .up-caixa{padding:40px 36px 28px}
+  .comp{font-size:15px}
+  .comp th,.comp td{padding:10px 8px}
+  .comp td{width:84px}
+}
+@media (hover:hover){
+  .plano:hover{transform:translateY(-4px)}
+  .plano--basico:hover{box-shadow:0 1px 2px rgba(36,21,13,.06),0 22px 44px -14px rgba(36,21,13,.28)}
+  .cta--pri:hover{box-shadow:0 14px 30px -8px rgba(255,122,43,.95),inset 0 1px 0 rgba(255,255,255,.45)}
+  .cta--sec:hover{background:var(--tinta);color:var(--creme)}
+  .up-fechar:hover{background:var(--creme-2)}
+  .up-nao:hover{color:var(--tinta)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+}

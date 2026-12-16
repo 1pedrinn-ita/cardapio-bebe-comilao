@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFF6EA">
+<meta name="description" content="Escolha seu plano do Cardápio Bebê Comilão: Plano Básico ou Plano Completo.">
+<title>Planos · Cardápio Bebê Comilão</title>
+<link rel="stylesheet" href="/_ext/fonts.googleapis.com/assets/css2-1">
+<link rel="stylesheet" href="/planos/planos.css">
+<script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-subids="" async defer></script>
+</head>
+<body>
+
+<main class="pl">
+  <header class="pl-topo">
+    <p class="pl-marca">Cardápio Bebê Comilão</p>
+    <h1>Escolha seu plano</h1>
+  </header>
+
+  <div class="pl-grade">
+    <article class="plano plano--basico" aria-labelledby="t-basico">
+      <h2 class="plano-nome" id="t-basico">Plano Básico</h2>
+      <p class="preco"><span class="preco-moeda">R$</span><span class="preco-valor">14</span><span class="preco-cent">,90</span></p>
+      <p class="plano-conteudo" data-item-base>50 Receitinhas para Bebê</p>
+      <ul class="lista">
+        <li>Receitas rápidas</li>
+        <li>Separadas por idade</li>
+        <li>Fáceis de preparar</li>
+        <li>Alimentação saudável</li>
+        <li>Acesso imediato</li>
+      </ul>
+      <button type="button" class="cta cta--sec" data-upgrade aria-haspopup="dialog" aria-controls="upgrade">QUERO O PLANO BÁSICO</button>
+    </article>
+
+    <article class="plano plano--completo" aria-labelledby="t-completo">
+      <p class="selo">⭐ MAIS ESCOLHIDO</p>
+      <h2 class="plano-nome" id="t-completo">Plano Completo</h2>
+      <p class="preco"><span class="preco-moeda">R$</span><span class="preco-valor">27</span><span class="preco-cent">,90</span></p>
+      <p class="plano-conteudo">Tudo do Plano Básico +</p>
+      <ul class="lista" data-extras>
+        <li>+160 Receitinhas</li>
+        <li>Receitas em vídeo</li>
+        <li>Lista de compras</li>
+        <li>Cardápios por idade</li>
+        <li>Guia de Introdução Alimentar</li>
+        <li>Atualizações futuras</li>
+        <li>Bônus exclusivos</li>
+      </ul>
+      <a class="cta cta--pri" href="CHECKOUT_COMPLETO_URL" data-checkout="CHECKOUT_COMPLETO_URL">QUERO O PLANO COMPLETO</a>
+    </article>
+  </div>
+</main>
+
+<dialog class="up" id="upgrade" aria-labelledby="up-titulo" aria-describedby="up-sub">
+  <div class="up-caixa">
+  <button type="button" class="up-fechar" data-fechar aria-label="Fechar">×</button>
+  <h2 class="up-titulo" id="up-titulo">ESPERE! ANTES DE CONTINUAR...</h2>
+  <p class="up-sub" id="up-sub">Por esta única vez, você pode levar o Plano Completo com um desconto exclusivo.</p>
+
+  <div class="up-preco">
+    <s><span class="sr">De </span>R$ 27,90</s>
+    <p class="preco"><span class="sr">por </span><span class="preco-moeda">R$</span><span class="preco-valor">19</span><span class="preco-cent">,90</span></p>
+  </div>
+
+  <table class="comp">
+    <caption class="sr">O que cada plano inclui</caption>
+    <thead><tr><th scope="col"><span class="sr">Item</span></th><th scope="col">Básico</th><th scope="col">Completo</th></tr></thead>
+    <tbody data-comparativo></tbody>
+  </table>
+
+  <a class="cta cta--pri" href="CHECKOUT_COMPLETO_DESCONTO_URL" data-checkout="CHECKOUT_COMPLETO_DESCONTO_URL">SIM! QUERO O PLANO COMPLETO POR R$19,90</a>
+  <a class="up-nao" href="CHECKOUT_BASICO_URL" data-checkout="CHECKOUT_BASICO_URL">NÃO, PREFIRO FICAR COM O PLANO BÁSICO</a>
+  </div>
+</dialog>
+
+<script src="/funil/config.js"></script>
+<script src="/funil/funil.js"></script>
+<script src="/planos/planos.js"></script>
+</body>
+</html>
