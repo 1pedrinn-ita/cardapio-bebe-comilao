@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#2a1409">
+<title>Cozinha do Bebê em Vídeo</title>
+<link rel="icon" href="/marca/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/app/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2a1409;--bg2:#3a1e0e;--card:#4a2814;--line:rgba(255,255,255,.10);--orange:#ea9b26;--orange2:#ffc15a;--cream:#fdf8f2;--muted:rgba(255,255,255,.7)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:#fff;line-height:1.4;padding-bottom:40px}
+header{position:sticky;top:0;z-index:5;background:rgba(42,20,9,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 16px 10px}
+.brand{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:22px}
+.brand em{color:var(--orange2)}
+.brand{display:flex;align-items:center;gap:8px}.brand img{flex:none}.brand .tag{font:800 11px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bg);background:var(--orange2);border-radius:99px;padding:5px 8px;margin-left:2px}
+.sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.search{margin-top:10px;width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:11px 14px;color:#fff;font:inherit;font-size:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--bg2);color:#fff;border-radius:99px;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--orange);color:#2a1409;border-color:var(--orange)}
+main{max-width:640px;margin:0 auto;padding:14px 14px 0}
+.hello{background:linear-gradient(135deg,#5a3015,#3a1e0e);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:14px;font-size:14px}
+.hello b{color:var(--orange2)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;position:relative}
+.card .th{position:relative;aspect-ratio:9/16;background:#1b0d05}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.play{position:absolute;inset:0;display:grid;place-items:center}
+.play i{width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;font-style:normal;font-size:18px;padding-left:3px}
+.dur{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.65);border-radius:8px;padding:2px 7px;font-size:11px;font-weight:700}
+.fav{position:absolute;right:8px;top:8px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:15px}
+.fav.on{color:#ff6b81}
+.card h3{font-size:13.5px;line-height:1.3;padding:10px 11px 2px;font-weight:700}
+.card p{font-size:11.5px;color:var(--orange2);padding:0 11px 11px;font-weight:600}
+.empty{text-align:center;color:var(--muted);padding:40px 10px;font-size:14px}
+.more{text-align:center;color:var(--muted);font-size:13px;margin:22px 8px 0}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(10,4,1,.96);display:none;flex-direction:column;align-items:center;justify-content:center;padding:14px}
+.modal.on{display:flex}
+.modal video{width:100%;max-width:420px;max-height:70vh;border-radius:16px;background:#000}
+.mt{width:100%;max-width:420px;margin-top:12px}
+.mt h2{font-family:"Playfair Display",Georgia,serif;font-size:20px}
+.mt p{font-size:13px;color:var(--orange2);font-weight:600;margin-top:2px}
+.mb{display:flex;gap:10px;margin-top:14px}
+.mb button{flex:1;border:1px solid var(--line);background:var(--bg2);color:#fff;border-radius:14px;padding:12px;font:inherit;font-weight:700;font-size:14px}
+.mb .ok{background:var(--orange);color:#2a1409;border-color:var(--orange)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="/marca/icone.svg" alt="" width="26" height="26">Cozinha do <em>Bebê</em> <span class="tag">em vídeo</span></div>
+  <div class="sub" id="cnt"></div>
+  <input class="search" id="q" type="search" placeholder="Buscar receita" autocomplete="off">
+  <div class="chips" id="chips"></div>
+</header>
+<main>
+  <div class="hello">Aperte o play, apoie o celular na bancada e faça junto. <b>Receita nova em vídeo</b>, sem pagar nada a mais.</div>
+  <div class="grid" id="grid"></div>
+  <p class="more">Receitas novas em vídeo vão chegando aqui. Volte para ver o que entrou.</p>
+</main>
+<div class="modal" id="m">
+  <video id="v" controls playsinline loop></video>
+  <div class="mt"><h2 id="mt"></h2><p id="mc"></p>
+    <div class="mb"><button id="prev">← Anterior</button><button id="next">Próxima →</button><button class="ok" id="close">Fechar</button></div>
+  </div>
+</div>
+<script>
+/* Para acrescentar receita: coloque vNN.mp4 e vNN.jpg em /app2/v/ e um item aqui (id, titulo, cat, dur em segundos). */
+var BASE="/app2/v/";
+var VIDEOS=[{"id":"r01","titulo":"Bolinho de morango","cat":"Bolinhos e panquecas","dur":34},{"id":"r02","titulo":"Macarrãozinho turbinado de legumes","cat":"Refeições","dur":25},{"id":"r04","titulo":"Pãozinho de cenoura","cat":"Bolinhos e panquecas","dur":29},{"id":"r05","titulo":"Pãozinho de queijo para bebê","cat":"Bolinhos e panquecas","dur":43.4},{"id":"r07","titulo":"Arroz cremoso de abóbora","cat":"Refeições","dur":44.2},{"id":"r09","titulo":"Bolinho de laranja","cat":"Bolinhos e panquecas","dur":31},{"id":"r12","titulo":"Sopinha de batata, cenoura e frango","cat":"Sopas e caldos","dur":70},{"id":"r13","titulo":"Almoço de frango com legumes","cat":"Refeições","dur":64},{"id":"r14","titulo":"Bolinho de legumes","cat":"Bolinhos e panquecas","dur":32.5},{"id":"r17","titulo":"Sopinha de legumes","cat":"Sopas e caldos","dur":83.2},{"id":"r18","titulo":"Frango cremoso","cat":"Papinhas e purês","dur":28.4},{"id":"r19","titulo":"Bolinha de frango com batata","cat":"Bolinhos e panquecas","dur":15.9},{"id":"r20","titulo":"Caldinho de batata","cat":"Sopas e caldos","dur":21.6},{"id":"r22","titulo":"Papinha de legumes na pressão","cat":"Papinhas e purês","dur":37},{"id":"r23","titulo":"Creminho de mamão e banana","cat":"Papinhas e purês","dur":15},{"id":"r24","titulo":"Cenoura ralada refogada","cat":"Papinhas e purês","dur":57},{"id":"r29","titulo":"Purê de batata com gema","cat":"Papinhas e purês","dur":24.4},{"id":"r30","titulo":"Papinha de legumes","cat":"Papinhas e purês","dur":46},{"id":"r32","titulo":"Panquequinhas de banana","cat":"Bolinhos e panquecas","dur":37},{"id":"r33","titulo":"Pizza de tapioca com tomate","cat":"Refeições","dur":23},{"id":"r34","titulo":"Creme de batata e frango","cat":"Papinhas e purês","dur":51.5},{"id":"r35","titulo":"Sopa de legumes","cat":"Sopas e caldos","dur":92},{"id":"r38","titulo":"Bolinho de banana e aveia","cat":"Bolinhos e panquecas","dur":38},{"id":"r39","titulo":"Papinha de abóbora com frango","cat":"Papinhas e purês","dur":35.9},{"id":"r40","titulo":"Purê de batata e ovo","cat":"Papinhas e purês","dur":21.2},{"id":"r41","titulo":"Caldinho de frango com tomate","cat":"Sopas e caldos","dur":69.6},{"id":"r42","titulo":"Creminho de abacate","cat":"Papinhas e purês","dur":26},{"id":"r44","titulo":"Panqueca da felicidade","cat":"Bolinhos e panquecas","dur":6.5},{"id":"r45","titulo":"Marmitinhas da semana","cat":"Preparo da semana","dur":64},{"id":"r46","titulo":"Papinhas congeladas da semana","cat":"Preparo da semana","dur":150},{"id":"r48","titulo":"Omelete de legumes","cat":"Refeições","dur":8.6},{"id":"r49","titulo":"Creme de batata, cenoura e frango","cat":"Papinhas e purês","dur":48},{"id":"r52","titulo":"Purê de abóbora e cenoura","cat":"Papinhas e purês","dur":43.5},{"id":"r53","titulo":"Feijão turbinado","cat":"Refeições","dur":25},{"id":"r54","titulo":"Creme de frango","cat":"Papinhas e purês","dur":29},{"id":"r61","titulo":"Papinha de abóbora com frango em cubos","cat":"Papinhas e purês","dur":61.4},{"id":"r66","titulo":"Papinha de abacate","cat":"Papinhas e purês","dur":18.3},{"id":"r69","titulo":"Polenta cremosa","cat":"Papinhas e purês","dur":47.7},{"id":"r71","titulo":"Strogonoff de frango saudável","cat":"Refeições","dur":28.3},{"id":"r72","titulo":"Sopa de abóbora com macarrão","cat":"Sopas e caldos","dur":28.6},{"id":"r78","titulo":"Frango cremoso para congelar","cat":"Papinhas e purês","dur":39.6},{"id":"r79","titulo":"Mini pizza de batata","cat":"Refeições","dur":48},{"id":"r80","titulo":"Carne ensopada com beterraba","cat":"Refeições","dur":49.7}];
+var fav={};try{fav=JSON.parse(localStorage.getItem("cozinhadobebe_videos_fav")||"{}")}catch(e){}
+var cat="Todas",q="",cur=-1,list=[];
+var $=function(i){return document.getElementById(i)};
+function save(){try{localStorage.setItem("cozinhadobebe_videos_fav",JSON.stringify(fav))}catch(e){}}
+function cats(){var c=["Todas","Favoritas"];VIDEOS.forEach(function(v){if(c.indexOf(v.cat)<0)c.push(v.cat)});return c}
+function fmt(s){s=Math.round(s);return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2)}
+function render(){
+  $("cnt").textContent=VIDEOS.length+" receitas em vídeo";
+  $("chips").innerHTML=cats().map(function(c){return '<button class="chip'+(c===cat?' on':'')+'" data-c="'+c+'">'+(c==="Favoritas"?"♥ Favoritas":c)+'</button>'}).join("");
+  list=VIDEOS.filter(function(v){
+    if(cat==="Favoritas"&&!fav[v.id])return false;
+    if(cat!=="Todas"&&cat!=="Favoritas"&&v.cat!==cat)return false;
+    return !q||v.titulo.toLowerCase().indexOf(q)>=0;
+  });
+  $("grid").innerHTML=list.length?list.map(function(v,i){return '<div class="card" data-i="'+i+'"><div class="th"><img loading="lazy" src="'+BASE+v.id+'.jpg" alt="'+v.titulo+'"><div class="play"><i>▶</i></div><span class="dur">'+fmt(v.dur)+'</span><button class="fav'+(fav[v.id]?' on':'')+'" data-f="'+v.id+'" aria-label="Favoritar">'+(fav[v.id]?'♥':'♡')+'</button></div><h3>'+v.titulo+'</h3><p>'+v.cat+'</p></div>'}).join(""):'<div class="empty" style="grid-column:1/-1">Nenhuma receita por aqui.</div>';
+}
+function open_(i){cur=i;var v=list[i];$("v").src=BASE+v.id+".mp4";$("v").poster=BASE+v.id+".jpg";$("mt").textContent=v.titulo;$("mc").textContent=v.cat;$("m").classList.add("on");$("v").play().catch(function(){})}
+function close_(){$("m").classList.remove("on");$("v").pause();$("v").removeAttribute("src");$("v").load()}
+$("grid").addEventListener("click",function(e){
+  var f=e.target.closest("[data-f]");
+  if(f){e.stopPropagation();var id=f.getAttribute("data-f");if(fav[id])delete fav[id];else fav[id]=1;save();render();return}
+  var c=e.target.closest(".card");if(c)open_(+c.getAttribute("data-i"));
+});
+$("chips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(b){cat=b.getAttribute("data-c");render()}});
+$("q").addEventListener("input",function(){q=this.value.trim().toLowerCase();render()});
+$("close").onclick=close_;
+$("prev").onclick=function(){if(list.length)open_((cur-1+list.length)%list.length)};
+$("next").onclick=function(){if(list.length)open_((cur+1)%list.length)};
+$("m").addEventListener("click",function(e){if(e.target===this)close_()});
+render();
+</script>
+</body>
+</html>
