@@ -42,3 +42,38 @@ body{font-family:"Inter",system-ui,sans-serif;background:#FFF8F1;color:#3B1D0B;l
 .livro b{display:block;font:800 17px/1.15 "Poppins",sans-serif}
 .livro span{display:block;font-size:13px;color:#9a6a4a;margin-top:3px}
 .livro i{margin-left:auto;font-style:normal;font-weight:800;color:#fff;background:var(--cor);border-radius:12px;padding:10px 12px;font-size:13px;white-space:nowrap}
+/* entregáveis dos upsells (cardápios e congela) */
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.pill{border:1px solid #eedccb;background:#fff;border-radius:99px;padding:9px 13px;font:700 13.5px/1 "Inter",sans-serif;color:#7A3E17;cursor:pointer}
+.pill.on{background:var(--cor);border-color:var(--cor);color:#fff}
+.box{background:#FFF1DC;border-radius:16px;padding:13px 15px;font-size:14.5px;line-height:1.5;margin-top:14px}
+.box b{color:#7A3E17}
+.semanas{display:grid;gap:10px;margin-top:14px}
+.sem{display:flex;gap:12px;align-items:center;background:#fff;border:0;border-radius:16px;padding:10px;text-align:left;font:inherit;color:inherit;cursor:pointer;box-shadow:0 6px 16px -12px rgba(90,40,10,.45)}
+.sem .tira{display:flex;flex:none}.sem .tira span{width:34px;height:46px;border-radius:8px;overflow:hidden;margin-right:-10px;border:2px solid #fff;background:#FBEADC;display:grid;place-items:center;font-size:16px}
+.sem .tira img{width:100%;height:100%;object-fit:cover}
+.sem b{display:block;font:800 16px/1.2 "Poppins",sans-serif;margin-left:12px}.sem small{display:block;font-size:12.5px;color:#9a6a4a;margin-left:12px;margin-top:2px}
+.abas{display:flex;gap:6px;margin:14px 0 6px;position:sticky;top:0;background:#FFF8F1;padding:8px 0;z-index:2}
+.abas button{flex:1;border:1px solid #eedccb;background:#fff;border-radius:12px;padding:11px 6px;font:700 13.5px/1 "Inter",sans-serif;color:#7A3E17;cursor:pointer}
+.abas button.on{background:var(--cor);border-color:var(--cor);color:#fff}
+.dia h3{font:800 15px/1 "Poppins",sans-serif;margin:18px 2px 8px;color:#7A3E17}
+.ref{display:flex;align-items:center;gap:11px;background:#fff;border-radius:14px;padding:8px;margin-bottom:7px;cursor:pointer;border:0;width:100%;text-align:left;font:inherit;color:inherit}
+.ref .f{width:52px;height:52px;border-radius:10px;overflow:hidden;flex:none;background:#FBEADC;display:grid;place-items:center;font-size:22px}
+.ref .f img{width:100%;height:100%;object-fit:cover}
+.ref small{display:block;font:700 11px/1 "Inter",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--cor)}
+.ref b{display:block;font:700 14.5px/1.25 "Poppins",sans-serif;margin-top:4px}
+.ref span{display:block;font-size:12px;color:#9a6a4a;margin-top:2px}
+.grupo h3{font:800 13px/1 "Inter",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#a07a5e;margin:18px 2px 8px}
+.item{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:11px 12px;margin-bottom:6px;cursor:pointer;font-size:15px}
+.item .ck{width:22px;height:22px;border-radius:50%;border:2px solid #e3cdb8;flex:none;display:grid;place-items:center;color:transparent;font-size:12px;font-weight:800}
+.item em{font-style:normal;margin-left:auto;color:#9a6a4a;font-size:13px;white-space:nowrap}
+.item.ok{opacity:.5}.item.ok .ck{background:#1C7F52;border-color:#1C7F52;color:#fff}.item.ok .tx{text-decoration:line-through}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font:800 15px/1 "Poppins",sans-serif;background:#1C7F52;color:#fff;cursor:pointer;margin-top:12px}
+.sec{background:#fff;border-radius:18px;padding:16px;margin-top:14px;box-shadow:0 6px 16px -12px rgba(90,40,10,.45)}
+.sec h2{font:800 19px/1.2 "Poppins",sans-serif;margin-bottom:10px}
+.sec p,.sec li{font-size:15px;line-height:1.55}
+.sec ol,.sec ul{padding-left:20px;display:grid;gap:7px}
+.tab-val{width:100%;border-collapse:collapse;font-size:14px}
+.tab-val th{text-align:left;font:800 11.5px/1.2 "Inter",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#a07a5e;padding:8px 6px;border-bottom:2px solid #f0dfcf}
+.tab-val td{padding:9px 6px;border-bottom:1px solid #f4e7da;vertical-align:top}
+.tab-val td:first-child{font-weight:700}
