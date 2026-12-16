@@ -6,12 +6,12 @@
    ===================================================================== */
 
 window.FUNIL_CHECKOUTS = {
-  CHECKOUT_FRONT_DOWNSELL_URL: "", // /downsell/
-  CHECKOUT_UPSELL1_URL: "",        // /upsell1/ (botões "Quero")
-  CHECKOUT_DOWNSELL1_URL: "",      // downsell que abre dentro do /upsell1/
-  CHECKOUT_UPSELL2_URL: "",        // /upsell2/
-  CHECKOUT_UPSELL3_URL: "",        // /upsell3/
-  CHECKOUT_BACKREDIRECT_URL: "",   // /back-redirect/
+  CHECKOUT_FRONT_DOWNSELL_URL: "", // /downsell
+  CHECKOUT_UPSELL1_URL: "",        // /upsell1 (botões "Quero")
+  CHECKOUT_DOWNSELL1_URL: "",      // downsell que abre dentro do /upsell1
+  CHECKOUT_UPSELL2_URL: "",        // /upsell2
+  CHECKOUT_UPSELL3_URL: "",        // /upsell3
+  CHECKOUT_BACKREDIRECT_URL: "",   // /back-redirect
   CHECKOUT_BASICO_URL: "",            // index.html: Plano Básico (R$ 14,90)
   CHECKOUT_COMPLETO_URL: "",          // index.html: Plano Completo (R$ 27,90)
   CHECKOUT_COMPLETO_DESCONTO_URL: ""  // index.html: modal de upgrade (R$ 19,90)
@@ -26,8 +26,8 @@ window.FUNIL_PRECOS = {
 
 /* Para onde vai o "NÃO, QUERO CONTINUAR" de cada upsell. */
 window.FUNIL_PASSOS = {
-  NEXT_STEP_URL: "/upsell3/",  // saída do Upsell 2
-  THANKYOU_URL: "/obrigado/"   // saída do Upsell 3
+  NEXT_STEP_URL: "/upsell3",  // saída do Upsell 2
+  THANKYOU_URL: "/obrigado"   // saída do Upsell 3
 };
 
 /* Conteúdo das páginas em modelo (Downsell 1, downsell, back redirect, obrigado). Troque os textos entre colchetes.
@@ -37,7 +37,7 @@ window.FUNIL_PASSOS = {
 window.FUNIL_OFERTAS = {
   downsell1: {
     checkout: "CHECKOUT_DOWNSELL1_URL",
-    recusa_vai_para: "/upsell2/",
+    recusa_vai_para: "/upsell2",
     eyebrow: "[ETIQUETA DO DOWNSELL 1]",
     titulo: "[TÍTULO DO DOWNSELL 1]",
     subtitulo: "[SUBTÍTULO DO DOWNSELL 1]",
