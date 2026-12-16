@@ -8,7 +8,7 @@
   /* tabela "Básico x Completo" montada a partir dos próprios cards (o conteúdo fica num lugar só) */
   var corpo = modal.querySelector("[data-comparativo]");
   var base = document.querySelector("[data-item-base]").textContent;
-  var extras = document.querySelectorAll("[data-extras] li");
+  var extras = document.querySelectorAll("[data-extras] li[data-x]");
   function linha(texto, noBasico) {
     var tr = document.createElement("tr");
     tr.innerHTML = '<th scope="row"></th><td></td><td class="pl-sim" aria-label="Incluído">✓</td>';
@@ -20,7 +20,7 @@
     corpo.appendChild(tr);
   }
   linha(base, true);
-  extras.forEach(function (li) { linha(li.textContent, false); });
+  extras.forEach(function (li) { linha(li.getAttribute("data-x"), false); });
 
   /* no card do Básico, o que ele NÃO tem (mesmos itens do Completo), com X vermelho */
   var faltam = document.querySelector("[data-faltam]");
@@ -28,7 +28,7 @@
     var item = document.createElement("li");
     item.className = "pl-falta";
     item.innerHTML = '<span class="pl-sr">Não inclui: </span>';
-    item.appendChild(document.createTextNode(li.textContent));
+    item.appendChild(document.createTextNode(li.getAttribute("data-x")));
     faltam.appendChild(item);
   });
 

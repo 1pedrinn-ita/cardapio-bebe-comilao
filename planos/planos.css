@@ -122,3 +122,53 @@ html:has(.pl-up[open]){overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   .pl *,.pl-up,.pl-up *,.pl-up::backdrop{animation:none!important;transition:none!important}
 }
+
+/* ===== Oferta v2: chamada, card do Completo branco com faixa, imagem com tudo, caixa de preço ===== */
+.pl-chamada{text-align:center;margin:0 0 30px}
+.pl-alerta{display:inline-block;margin:0 0 12px;padding:7px 13px;border-radius:99px;background:#FDE7E4;color:#B42318;font:700 12.5px/1.3 var(--pl-texto)}
+.pl-h{margin:0;font:800 clamp(24px,6.4vw,30px)/1.12 var(--pl-titulo);letter-spacing:-.02em;color:var(--pl-tinta)}
+.pl-h em{font-style:normal;color:var(--pl-abobora)}
+.pl-sub{margin:10px auto 0;max-width:34em;font-size:15.5px;line-height:1.5;color:var(--pl-suave)}
+.pl-plano--completo{padding:0;overflow:visible;color:var(--pl-tinta);background:#fff;
+  box-shadow:0 0 0 3px var(--pl-abobora),0 30px 60px -22px rgba(255,122,43,.6)}
+.pl-plano--completo:after{content:"";position:absolute;inset:8px -8px -8px 8px;z-index:-1;border-radius:24px;background:var(--pl-abobora)}
+.pl-faixa{margin:0;padding:30px 18px 20px;border-radius:24px 24px 0 0;text-align:center;color:#fff;background:linear-gradient(160deg,#FF8A3D,#E8551C)}
+.pl-faixa .pl-nome{font-size:clamp(26px,7.6vw,32px);letter-spacing:.01em;color:#fff}
+.pl-faixa p{margin:6px 0 0;font-size:14px;font-weight:600;opacity:.95}
+.pl-stack{display:block;width:100%;height:auto;margin:14px 0 0;padding:0 10px}
+.pl-plano--completo > .pl-conteudo{margin:12px 22px 6px;font-size:15px;font-weight:600;color:var(--pl-suave)}
+.pl-lista--stack{margin:0 22px 22px;gap:0}
+.pl-plano--completo .pl-lista--stack li{padding:12px 0 12px 32px;border-bottom:1px solid var(--pl-linha);color:var(--pl-tinta);font-size:15.5px}
+.pl-plano--completo .pl-lista--stack li:last-child{border-bottom:0}
+.pl-plano--completo .pl-lista--stack li:before{top:13px;background-color:var(--pl-verde);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M1.5 5l3 3.5 6-7' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-size:11px}
+.pl-lista--stack b{font-weight:700}
+.pl-caixa{margin:0 22px 18px;padding:20px 14px 18px;border:1px solid var(--pl-linha);border-radius:18px;text-align:center;background:var(--pl-creme)}
+.pl-caixa .pl-de{margin:0;font-size:16px;font-weight:700;color:#D92D20}
+.pl-caixa .pl-de s{color:#D92D20;text-decoration-color:#D92D20}
+.pl-por{margin:6px 0 0;font:700 11.5px/1 var(--pl-texto);letter-spacing:.14em;color:var(--pl-suave)}
+.pl-caixa .pl-preco{justify-content:center;margin-top:8px;color:var(--pl-tinta-2)}
+.pl-caixa .pl-preco-valor{font-size:clamp(58px,17vw,72px)}
+.pl-caixa .pl-off{align-self:auto;display:inline-block;margin:12px 0 0}
+.pl-econ{margin:12px 0 0;font-size:14.5px;font-weight:700;line-height:1.4;color:#B42318}
+.pl-plano--completo > .pl-cta{width:auto;margin:0 22px;background:linear-gradient(180deg,#22A065,#17804F);color:#fff;font-size:17px;padding:20px 16px;
+  box-shadow:0 5px 0 #0F5C38,0 16px 30px -10px rgba(28,127,82,.6);animation:pl-pulsa 2.2s ease-in-out infinite}
+.pl-plano--completo > .pl-cta:hover{filter:brightness(1.06)}
+@keyframes pl-pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.pl-plano--completo > .pl-cta{animation:none}}
+.pl-selos{list-style:none;margin:18px 22px 22px;padding:0;display:grid;gap:9px}
+.pl-selos li{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--pl-suave)}
+.pl-selos svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--pl-verde);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pl-plano--completo .pl-selo{z-index:2}
+/* Básico: mais apagado, para o Completo ganhar a comparação */
+.pl-aviso{margin:6px 0 0;font-size:14px;line-height:1.4;color:#B42318;font-weight:600}
+.pl-plano--basico{opacity:.97}
+.pl-plano--basico .pl-cta--sec{font-size:14.5px}
+/* tela larga: os dois lado a lado, Completo primeiro e maior */
+@container (min-width:720px){
+  .pl-grade{grid-template-columns:1.35fr 1fr;align-items:start}
+  .pl-plano--basico{margin-top:60px}
+}
+@container (min-width:720px){
+  .pl-plano--completo{order:-1;padding:0}
+  .pl-grade{grid-template-columns:1.35fr 1fr;align-items:start}
+}
