@@ -1,0 +1,37 @@
+/* Entregáveis dos order bumps: página simples de receitas */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:"Inter",system-ui,sans-serif;background:#FFF8F1;color:#3B1D0B;line-height:1.45;padding-bottom:40px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+.topo{display:flex;align-items:center;gap:8px;padding:14px 16px;font:800 15px/1 "Poppins",sans-serif;color:#7A3E17;max-width:640px;margin:0 auto}
+.topo img{width:26px;height:26px}.topo i{font-style:normal;font-weight:600;color:#C2652E}
+.hero{display:flex;gap:14px;align-items:center;background:#fff;border-radius:20px;padding:14px;box-shadow:0 10px 24px -16px rgba(90,40,10,.4);margin-top:4px}
+.hero img{width:104px;height:104px;flex:none;object-fit:contain}
+.hero small{display:inline-block;font:800 10.5px/1 "Inter",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--cor);border-radius:99px;padding:5px 9px}
+.hero h1{font:800 23px/1.1 "Poppins",sans-serif;margin:7px 0 4px}
+.hero p{font-size:13.5px;color:#7a5a44}
+.busca{width:100%;margin:16px 0 6px;border:1px solid #eedccb;background:#fff;border-radius:14px;padding:12px 14px;font:inherit;font-size:15px}
+.cont{font:700 12px/1 "Inter",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#a07a5e;margin:12px 2px 10px}
+.lista{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 6px 16px -12px rgba(90,40,10,.45);cursor:pointer;border:0;text-align:left;font:inherit;color:inherit}
+.card .f{aspect-ratio:4/3;background:#FBEADC;display:grid;place-items:center;font-size:34px;overflow:hidden}
+.card .f img{width:100%;height:100%;object-fit:cover;display:block}
+.card b{display:block;font:700 13.5px/1.25 "Poppins",sans-serif;padding:9px 10px 2px}
+.card span{display:block;font-size:11.5px;color:#9a6a4a;padding:0 10px 10px}
+.vazio{grid-column:1/-1;text-align:center;color:#9a6a4a;padding:30px 0}
+/* receita */
+.voltar{background:none;border:0;font:800 14px/1 "Inter",sans-serif;color:#7A3E17;padding:6px 0 12px;cursor:pointer}
+.rf{border-radius:20px;overflow:hidden;aspect-ratio:16/10;background:#FBEADC;display:grid;place-items:center;font-size:60px}
+.rf img{width:100%;height:100%;object-fit:cover;display:block}
+.rec h1{font:800 25px/1.15 "Poppins",sans-serif;margin:14px 0 8px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.meta span{background:#fff;border:1px solid #f0dfcf;border-radius:99px;padding:6px 10px;font-size:12.5px;font-weight:600}
+.rec h2{font:800 13px/1 "Inter",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--cor);margin:20px 0 10px}
+.rec ul{list-style:none;display:grid;gap:7px}
+.rec ul li{background:#fff;border-radius:12px;padding:10px 12px;font-size:15px}
+.rec ol{list-style:none;counter-reset:p;display:grid;gap:10px}
+.rec ol li{counter-increment:p;position:relative;background:#fff;border-radius:14px;padding:12px 12px 12px 46px;font-size:15px}
+.rec ol li:before{content:counter(p);position:absolute;left:12px;top:11px;width:24px;height:24px;border-radius:50%;background:var(--cor);color:#fff;font:800 12px/24px "Inter",sans-serif;text-align:center}
+.nota{margin-top:14px;border-radius:14px;padding:12px 14px;font-size:14.5px}
+.nota.dica{background:#FFF1DC}.nota.alerta{background:#FDE7E4}
+.rodape{text-align:center;font-size:12.5px;color:#a07a5e;margin-top:30px}
+.rodape a{color:#C2652E;font-weight:700}
