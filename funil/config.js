@@ -17,7 +17,20 @@ window.FUNIL_CHECKOUTS = {
   CHECKOUT_COMPLETO_DESCONTO_URL: ""  // index.html: modal de upgrade (R$ 19,90)
 };
 
-/* Conteúdo das páginas novas. Troque os textos entre colchetes.
+/* Preços do Upsell 2 e do Upsell 3, no formato "37,90".
+   Vazio = a página mostra "00,00" e esconde o cálculo de valor por dia/semana. */
+window.FUNIL_PRECOS = {
+  UPSELL2_PRICE: "",
+  UPSELL3_PRICE: ""
+};
+
+/* Para onde vai o "NÃO, QUERO CONTINUAR" de cada upsell. */
+window.FUNIL_PASSOS = {
+  NEXT_STEP_URL: "/upsell3/",  // saída do Upsell 2
+  THANKYOU_URL: "/obrigado/"   // saída do Upsell 3
+};
+
+/* Conteúdo das páginas em modelo (Downsell 1, downsell, back redirect, obrigado). Troque os textos entre colchetes.
    Campo vazio ("") = o bloco some da página.
    checkout: qual link acima o botão usa.
    recusa_vai_para: para onde vai o "Não, obrigado" (vazio = sem link de recusa). */
@@ -28,38 +41,6 @@ window.FUNIL_OFERTAS = {
     eyebrow: "[ETIQUETA DO DOWNSELL 1]",
     titulo: "[TÍTULO DO DOWNSELL 1]",
     subtitulo: "[SUBTÍTULO DO DOWNSELL 1]",
-    imagem: "",
-    imagem_alt: "",
-    preco_de: "[PREÇO DE]",
-    preco_texto: "[TEXTO ANTES DO PREÇO]",
-    preco: "00,00",
-    preco_info: "[INFORMAÇÃO DO PAGAMENTO]",
-    cta: "[TEXTO DO BOTÃO]",
-    cta_sub: "",
-    recusa: "[TEXTO DO NÃO, OBRIGADO]"
-  },
-  upsell2: {
-    checkout: "CHECKOUT_UPSELL2_URL",
-    recusa_vai_para: "/upsell3/",
-    eyebrow: "[ETIQUETA DO UPSELL 2]",
-    titulo: "[TÍTULO DO UPSELL 2]",
-    subtitulo: "[SUBTÍTULO DO UPSELL 2]",
-    imagem: "",
-    imagem_alt: "",
-    preco_de: "[PREÇO DE]",
-    preco_texto: "[TEXTO ANTES DO PREÇO]",
-    preco: "00,00",
-    preco_info: "[INFORMAÇÃO DO PAGAMENTO]",
-    cta: "[TEXTO DO BOTÃO]",
-    cta_sub: "",
-    recusa: "[TEXTO DO NÃO, OBRIGADO]"
-  },
-  upsell3: {
-    checkout: "CHECKOUT_UPSELL3_URL",
-    recusa_vai_para: "/obrigado/",
-    eyebrow: "[ETIQUETA DO UPSELL 3]",
-    titulo: "[TÍTULO DO UPSELL 3]",
-    subtitulo: "[SUBTÍTULO DO UPSELL 3]",
     imagem: "",
     imagem_alt: "",
     preco_de: "[PREÇO DE]",

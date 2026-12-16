@@ -3,6 +3,7 @@
    Os parâmetros da URL (UTMs etc.) seguem para o próximo passo sem sobrescrever os do link. */
 (function () {
   var CHK = window.FUNIL_CHECKOUTS || {}, OFR = window.FUNIL_OFERTAS || {};
+  var PASSOS = window.FUNIL_PASSOS || {}, PRECOS = window.FUNIL_PRECOS || {};
   var qs = location.search;
 
   function comParams(url) {
@@ -20,7 +21,10 @@
       if (/^https?:\/\//i.test(url)) { a.href = comParams(url); a.removeAttribute("aria-disabled"); }
       else a.setAttribute("aria-disabled", "true");
     });
-    raiz.querySelectorAll("a[data-proximo]").forEach(function (a) { a.href = comParams(a.getAttribute("data-proximo")); });
+    raiz.querySelectorAll("a[data-proximo]").forEach(function (a) {
+      var v = a.getAttribute("data-proximo");
+      a.href = comParams(PASSOS[v] || v);
+    });
   }
 
   /* checkout ainda sem link: o botão não navega (evita página 404) */
@@ -68,6 +72,22 @@
     ligar(el);
   }
 
+  /* preços dos upsells (FUNIL_PRECOS): [data-preco] com <b>/<span> vira "37" + ",90"; sem eles, "R$ 37,90".
+     [data-divisor] mostra o preço dividido (por dia, por semana) e só aparece com preço preenchido. */
+  function precos() {
+    document.querySelectorAll("[data-preco]").forEach(function (el) {
+      var v = PRECOS[el.getAttribute("data-preco")] || "00,00", b = el.querySelector("b"), c = el.querySelector("span");
+      if (b && c) { var p = v.split(","); b.textContent = p[0]; c.textContent = "," + (p[1] || "00"); }
+      else el.textContent = "R$ " + v;
+    });
+    document.querySelectorAll("[data-divisor]").forEach(function (el) {
+      var n = parseFloat(String(PRECOS[el.getAttribute("data-valor")] || "").replace(/\./g, "").replace(",", "."));
+      if (!(n > 0)) return;
+      el.querySelector("b").textContent = "R$ " + (n / +el.getAttribute("data-divisor")).toFixed(2).replace(".", ",");
+      el.hidden = false;
+    });
+  }
+
   function obrigado(el) { preencher(el, OFR.obrigado || {}); }
 
   /* Downsell 1: abre por cima do Upsell 1 quando a pessoa clica em "Não quero" (a[data-downsell]) */
@@ -98,6 +118,7 @@
     document.querySelectorAll("[data-oferta]").forEach(function (el) { oferta(el, el.getAttribute("data-oferta")); });
     document.querySelectorAll("[data-obrigado]").forEach(obrigado);
     downsell();
+    precos();
     ligar(document);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();

@@ -140,7 +140,7 @@ body.wait .gate{display:none!important}
 .vid .p{position:absolute;left:8px;bottom:8px;font-size:11px;font-weight:800;background:rgba(0,0,0,.6);color:#fff;border-radius:99px;padding:4px 9px}
 .vid h4{font-size:12.5px;font-weight:800;margin-top:8px;line-height:1.25}
 
-/* ===== Funil: páginas novas (upsell2, upsell3, downsell, back-redirect, obrigado) e Downsell 1 ===== */
+/* ===== Funil: páginas em modelo (downsell, back-redirect, obrigado) e Downsell 1 ===== */
 .funil-pagina{min-height:100vh;padding:22px 0 60px}
 .funil-pagina .offer{margin-top:0}
 .offer .btn{margin-top:16px}
@@ -150,3 +150,42 @@ body.wait .gate{display:none!important}
 .funil-modal[hidden]{display:none}
 .funil-modal-in{max-width:520px;margin:0 auto}
 html.funil-trava,html.funil-trava body{overflow:hidden}
+
+/* ===== Upsell 2 e Upsell 3: componentes próprios (o resto vem do Upsell 1, acima) ===== */
+.hero .chip{margin-bottom:14px}
+/* mockup do produto feito em CSS (troque por <img> quando tiver a arte) */
+.capa{width:210px;aspect-ratio:3/4;margin:26px auto 8px;padding:20px 18px 18px;border-radius:8px 18px 18px 8px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;
+  color:#2a1409;background:linear-gradient(155deg,#ffc15a,#ea9b26 48%,#b8650d);transform:rotate(-3deg);
+  box-shadow:inset 7px 0 0 rgba(0,0,0,.16),6px 6px 0 #fdf8f2,12px 12px 0 #e7d6bf,22px 30px 46px -14px rgba(0,0,0,.65)}
+.capa--frio{color:#0b2536;background:linear-gradient(155deg,#d6f0ff,#7cc2ea 48%,#2f7aa8)}
+.capa-ico{font-size:38px;line-height:1}
+.capa-n{display:block;font:900 58px/.9 "Playfair Display",Georgia,serif;letter-spacing:-.02em}
+.capa-t{display:block;font:900 22px/1.05 "Playfair Display",Georgia,serif;margin-top:4px}
+.capa--frio .capa-n{font-size:42px}
+.capa-s{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.82}
+/* o que você recebe: lista numerada */
+.inclui{list-style:none;display:grid;gap:10px;counter-reset:i}
+.inclui li{counter-increment:i;display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #f0e2d0;border-radius:16px;padding:14px 16px;font-weight:800;color:var(--brown);box-shadow:0 6px 18px rgba(58,30,14,.07)}
+.inclui li:before{content:counter(i,decimal-leading-zero);flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:#fff;background:linear-gradient(135deg,var(--orange),#c47d10)}
+/* valor percebido: sem x com */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vs>div{border-radius:18px;padding:16px 14px}
+.vs h3{font-family:"Plus Jakarta Sans",sans-serif;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.vs ul{list-style:none;display:grid;gap:9px}
+.vs li{position:relative;padding-left:22px;font-size:13.5px;line-height:1.35}
+.vs li:before{position:absolute;left:0;top:0;font-weight:900}
+.vs-sem{background:#fff;border:1px solid #f0e2d0;color:#6b5547}
+.vs-sem h3{color:#9a7f6c}
+.vs-sem li:before{content:"✕";color:#c2410c}
+.vs-com{background:linear-gradient(180deg,#4a2814,#35190b);color:#fff;box-shadow:0 12px 28px rgba(58,30,14,.25)}
+.vs-com h3{color:var(--orange2)}
+.vs-com li:before{content:"✓";color:var(--orange2)}
+.divide{margin:18px auto 0;max-width:420px;text-align:center;font-size:15px;color:var(--brown);background:#fff1d6;border:1px dashed #e7b766;border-radius:14px;padding:12px 16px}
+.divide b{color:#b05a00}
+/* aviso de oferta única */
+.aviso{display:flex;gap:12px;align-items:flex-start;text-align:left;margin:0 auto 22px;max-width:440px;padding:14px 16px;border-radius:16px;
+  background:rgba(234,155,38,.1);border:1px solid rgba(234,155,38,.45);font-size:14px;color:var(--muted)}
+.aviso span{font-size:20px;line-height:1.1}
+.aviso b{color:#fff}
+@media (min-width:700px){.inclui{grid-template-columns:1fr 1fr}.capa{width:230px}}
+@media (max-width:359px){.vs{grid-template-columns:1fr}}
