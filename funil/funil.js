@@ -1,4 +1,4 @@
-/* Funil Bebê Comilão: liga os botões aos checkouts (funil/config.js),
+/* Funil Cozinha do Bebê: liga os botões aos checkouts (funil/config.js),
    desenha as ofertas das páginas novas e abre o Downsell 1 dentro do Upsell 1.
    Os parâmetros da URL (UTMs etc.) seguem para o próximo passo sem sobrescrever os do link. */
 (function () {

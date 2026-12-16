@@ -23,9 +23,9 @@
       '<div class="fv-caixa">' +
         '<span class="fv-ico" aria-hidden="true">⚠️</span>' +
         '<h2 class="fv-titulo" id="fv-titulo">Espere! Você está prestes a perder uma oportunidade exclusiva.</h2>' +
-        '<p>Esta oferta foi liberada apenas porque você acabou de concluir sua compra.</p>' +
+        '<p>Esta oferta foi liberada só porque você acabou de entrar para a Cozinha do Bebê.</p>' +
         '<p>Depois que você sair desta página, ela poderá não ficar disponível novamente.</p>' +
-        '<p>Aproveite agora para complementar sua compra com uma condição exclusiva.</p>' +
+        '<p>Aproveite agora para deixar a sua cozinha ainda mais completa, com uma condição exclusiva.</p>' +
         '<button type="button" class="fv-sim" data-fv="ficar">✅ SIM, QUERO APROVEITAR ESTA OFERTA</button>' +
         '<button type="button" class="fv-nao" data-fv="sair">Não, quero continuar sem esta oferta.</button>' +
       '</div>';

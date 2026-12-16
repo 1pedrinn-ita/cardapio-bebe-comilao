@@ -1,5 +1,5 @@
 /* =====================================================================
-   FUNIL BEBÊ COMILÃO: único arquivo a editar quando os checkouts da
+   FUNIL COZINHA DO BEBÊ: único arquivo a editar quando os checkouts da
    Zuptos existirem. Cole cada link entre as aspas.
    Enquanto um link estiver vazio, o botão dele fica parado (não abre
    página quebrada) e avisa no Console qual placeholder falta.
@@ -84,7 +84,7 @@ window.FUNIL_OFERTAS = {
     recusa: ""
   },
   obrigado: {
-    titulo: "[TÍTULO DA PÁGINA DE OBRIGADO]",
-    texto: "[TEXTO DA PÁGINA DE OBRIGADO]"
+    titulo: "Bem-vinda à Cozinha do Bebê! 💛",
+    texto: "Seu pedido foi confirmado. Em instantes você recebe no e-mail e no WhatsApp o acesso a tudo o que comprou. Separe um potinho e uma colher: a primeira receitinha já pode sair hoje."
   }
 };
