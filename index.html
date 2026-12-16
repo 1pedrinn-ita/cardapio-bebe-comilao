@@ -1463,7 +1463,7 @@ b.addEventListener("click",function(){v.loop=false;v.currentTime=0;v.muted=false
           <div class="preco-valor"><span class="preco-moeda">R$</span><span class="preco-num">27</span><span class="preco-cent">,90</span></div>
           <p class="preco-ancora">Você economiza R$121,10 e ainda leva 7 bônus, com mais 140 receitas além das 365.</p>
         </div>
-        <a href="https://checkout.atomify.com.br/pay/QAS7VSJ2PH" class="btn-pulse btn btn-laranja btn-shimmer">GARANTIR MEU ACESSO AGORA</a>
+        <a href="CHECKOUT_FRONT_URL" data-checkout="CHECKOUT_FRONT_URL" class="btn-pulse btn btn-laranja btn-shimmer">GARANTIR MEU ACESSO AGORA</a>
         <div class="selos">
           <div class="selo-item"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>Compra 100% segura</div>
           <div class="selo-item"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>Acesso imediato no seu e-mail e WhatsApp</div>
@@ -1549,7 +1549,7 @@ b.addEventListener("click",function(){v.loop=false;v.currentTime=0;v.muted=false
   Todos os direitos sobre a obra “Cardápio Bebê Comilão” são reservados, nos termos da Lei nº 9.610/98 (Lei de Direitos Autorais). A reprodução não autorizada desta publicação, no todo ou em parte, por quaisquer meios, constitui violação dos direitos autorais (Art. 184 do Código Penal e Lei 9.610/98), sujeitando os infratores às sanções civis e criminais previstas na legislação aplicável.
 </footer>
 
-<div class="stick" id="stick"><div><b>R$ 27,90</b>Plano completo · vitalício</div><a href="https://checkout.atomify.com.br/pay/QAS7VSJ2PH" class="btn-laranja btn">GARANTIR ACESSO</a></div>
+<div class="stick" id="stick"><div><b>R$ 27,90</b>Plano completo · vitalício</div><a href="CHECKOUT_FRONT_URL" data-checkout="CHECKOUT_FRONT_URL" class="btn-laranja btn">GARANTIR ACESSO</a></div>
 <script>
 (function(){const t=new Date(),d=String(t.getDate()).padStart(2,'0'),m=String(t.getMonth()+1).padStart(2,'0');document.getElementById('urgencia-txt').textContent='🔥 Oferta especial somente hoje '+d+'/'+m+'/'+t.getFullYear();})();
 </script>
@@ -1641,50 +1641,7 @@ new IntersectionObserver(function(e){s.classList.toggle("no-topo",e[0].isInterse
 <style>.hero h1{font-size:clamp(25px,6.9vw,31px)!important;line-height:1.12!important}.vsl-wrap{max-width:330px!important;width:84%!important}</style>
 </body>
 </html></div></div></div><div class="a-r atomicat-hidden-desktop a-c-cont-167779a a-c-cont a-s-d-9yvo5d"><style></style><div class="a-s-d-lpo2a9 a-e-cont atomicat-heading-title-167779a a-r atomicat-text-167779a atomicat-element-container-167779a a-u-3 atomicat-text" data-hex="7WCKJiu93"><!-- text - 6uywqi --><p class="a-i-e-cont"></p></div></div></div></div></div></div>
-      <script type="text/javascript" defer>document.body.appendChild(Object.assign(document.createElement("script"), {src: "https://cdn.atomicatmedia.net/cdn/a.js?cache=" + Date.now(),async: true,defer: true}));</script><script>
-/* Links do checkout escritos direto na página: passam para o checkout Atomify (na hora e no clique) */
-(function () {
-  var DE = "https://pagamento.revitamulher.online/", PARA = "https://checkout.atomify.com.br/";
-  function f() { document.querySelectorAll('a[href*="pagamento.revitamulher.online/pay/"]').forEach(function (a) { a.href = a.href.replace(DE, PARA); }); }
-  f();
-  document.addEventListener("DOMContentLoaded", f);
-  setTimeout(f, 1500);
-  document.addEventListener("click", function (e) {
-    var a = e.target && e.target.closest ? e.target.closest('a[href*="pagamento.revitamulher.online/pay/"]') : null;
-    if (a) a.href = a.href.replace(DE, PARA);
-  }, true);
-})();
-</script>
-<script>
-/* Bebê Comilão: compra pelo checkout próprio (Pagar.me) em vez da Hotmart. Cada plano vai para o seu checkout. */
-(function () {
-  var PLANOS = { "az3oj3eq": "https://checkout.atomify.com.br/pay/QAS7VSJ2PH", "z8rf46lo": "https://checkout.atomify.com.br/pay/U2CJ6F2PXA" };
-  var PADRAO = PLANOS["az3oj3eq"];
-  var FAQ = "Sim. O pagamento é processado pela Pagar.me, do grupo Stone, uma das maiores empresas de pagamento do Brasil. Você pode pagar com Pix ou cartão de crédito, seus dados ficam protegidos e você tem 30 dias de garantia.";
-  function destino(href) {
-    var m = /[?&]off=([a-z0-9]+)/i.exec(href || "");
-    return (m && PLANOS[m[1]]) || PADRAO;
-  }
-  function fix() {
-    document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(function (a) { a.href = destino(a.getAttribute("href")); });
-    document.querySelectorAll(".passo-txt p, .acesso-txt p").forEach(function (p) {
-      if (p.innerHTML.indexOf("pela Hotmart") > -1) p.innerHTML = p.innerHTML.replace("pela Hotmart", "no checkout seguro");
-    });
-    document.querySelectorAll(".faq-answer").forEach(function (d) {
-      if (d.textContent.indexOf("Hotmart") > -1) d.textContent = FAQ;
-    });
-  }
-  fix();
-  document.addEventListener("DOMContentLoaded", fix);
-  setTimeout(fix, 1500);
-  setTimeout(fix, 4000);
-  document.addEventListener("click", function (e) {
-    var a = e.target && e.target.closest ? e.target.closest('a[href*="pay.hotmart.com"]') : null;
-    if (a) a.href = destino(a.getAttribute("href"));
-  }, true);
-})();
-</script>
-<script src="_ext/checkout.atomify.com.br/assets/t.js" async></script><script type="text/javascript" defer>document.body.appendChild(Object.assign(document.createElement("script"), {src: "https://cdn.atomicatmedia.net/cdn/atomicpixel.js?cache=" + Date.now(),async: true,defer: true}));</script><script type="application/json">{"a": "user"}</script><script src="js/bDxafl2761660.js" charset="utf-8" id="a-js" defer></script>
+      <script type="text/javascript" defer>document.body.appendChild(Object.assign(document.createElement("script"), {src: "https://cdn.atomicatmedia.net/cdn/a.js?cache=" + Date.now(),async: true,defer: true}));</script><script src="funil/config.js"></script><script src="funil/funil.js"></script><script src="_ext/checkout.atomify.com.br/assets/t.js" async></script><script type="text/javascript" defer>document.body.appendChild(Object.assign(document.createElement("script"), {src: "https://cdn.atomicatmedia.net/cdn/atomicpixel.js?cache=" + Date.now(),async: true,defer: true}));</script><script type="application/json">{"a": "user"}</script><script src="js/bDxafl2761660.js" charset="utf-8" id="a-js" defer></script>
     </body>
     </html>
   
