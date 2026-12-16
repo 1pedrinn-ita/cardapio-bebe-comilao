@@ -7,10 +7,12 @@
 
 window.FUNIL_CHECKOUTS = {
   CHECKOUT_FRONT_DOWNSELL_URL: "", // /downsell
-  CHECKOUT_UPSELL1_URL: "",        // /upsell1 (botões "Quero")
-  CHECKOUT_DOWNSELL1_URL: "",      // downsell que abre dentro do /upsell1
-  CHECKOUT_UPSELL2_URL: "",        // /upsell2
-  CHECKOUT_UPSELL3_URL: "",        // /upsell3
+  CHECKOUT_UPSELL1_URL: "",        // /upsell1 (botões "Quero", R$ 17,90)
+  CHECKOUT_DOWNSELL1_URL: "",      // downsell que abre dentro do /upsell1 (R$ 12,90)
+  CHECKOUT_UPSELL2_URL: "",        // /upsell2 (R$ 14,90)
+  CHECKOUT_DOWNSELL2_URL: "",      // downsell que abre dentro do /upsell2 (R$ 9,90)
+  CHECKOUT_UPSELL3_URL: "",        // /upsell3 (R$ 9,90)
+  CHECKOUT_DOWNSELL3_URL: "",      // downsell que abre dentro do /upsell3 (R$ 4,90)
   CHECKOUT_BACKREDIRECT_URL: "",   // /back-redirect
   CHECKOUT_BASICO_URL: "",            // index.html: Plano Básico (R$ 14,90)
   CHECKOUT_COMPLETO_URL: "",          // index.html: Plano Completo (R$ 27,90)
@@ -20,8 +22,8 @@ window.FUNIL_CHECKOUTS = {
 /* Preços do Upsell 2 e do Upsell 3, no formato "37,90".
    Vazio = a página mostra "00,00" e esconde o cálculo de valor por dia/semana. */
 window.FUNIL_PRECOS = {
-  UPSELL2_PRICE: "",
-  UPSELL3_PRICE: ""
+  UPSELL2_PRICE: "14,90",
+  UPSELL3_PRICE: "9,90"
 };
 
 /* Para onde vai o "NÃO, QUERO CONTINUAR" de cada upsell. */
@@ -30,7 +32,7 @@ window.FUNIL_PASSOS = {
   THANKYOU_URL: "/obrigado"   // saída do Upsell 3
 };
 
-/* Conteúdo das páginas em modelo (Downsell 1, downsell, back redirect, obrigado). Troque os textos entre colchetes.
+/* Conteúdo das páginas em modelo (Downsells 1, 2 e 3, downsell, back redirect, obrigado). Troque os textos entre colchetes.
    Campo vazio ("") = o bloco some da página.
    checkout: qual link acima o botão usa.
    recusa_vai_para: para onde vai o "Não, obrigado" (vazio = sem link de recusa). */
@@ -38,18 +40,50 @@ window.FUNIL_OFERTAS = {
   downsell1: {
     checkout: "CHECKOUT_DOWNSELL1_URL",
     recusa_vai_para: "/upsell2",
-    eyebrow: "[ETIQUETA DO DOWNSELL 1]",
-    titulo: "[TÍTULO DO DOWNSELL 1]",
-    subtitulo: "[SUBTÍTULO DO DOWNSELL 1]",
-    imagem: "",
-    imagem_alt: "",
-    preco_de: "[PREÇO DE]",
-    preco_texto: "[TEXTO ANTES DO PREÇO]",
-    preco: "00,00",
-    preco_info: "[INFORMAÇÃO DO PAGAMENTO]",
-    cta: "[TEXTO DO BOTÃO]",
-    cta_sub: "",
-    recusa: "[TEXTO DO NÃO, OBRIGADO]"
+    eyebrow: "Espera! Condição única, só nesta tela",
+    titulo: "Leve as receitas em vídeo por menos",
+    subtitulo: "As mesmas 120 receitas em vídeo, passo a passo com a Mari. Esse valor não aparece de novo.",
+    imagem: "/upsell1/mockup.webp",
+    imagem_alt: "Cozinha do Bebê em Vídeo no celular",
+    preco_de: "R$ 17,90",
+    preco_texto: "Em vez de R$ 17,90, hoje você leva por:",
+    preco: "12,90",
+    preco_info: "pagamento único · acesso para sempre",
+    cta: "SIM, QUERO POR R$ 12,90",
+    cta_sub: "30 dias de garantia",
+    recusa: "Não, obrigada. Quero continuar sem os vídeos"
+  },
+  downsell2: {
+    checkout: "CHECKOUT_DOWNSELL2_URL",
+    recusa_vai_para: "/upsell3",
+    eyebrow: "Espera! Condição única, só nesta tela",
+    titulo: "Seu ano de cardápios por menos",
+    subtitulo: "Os mesmos 365 Dias de Cardápios Prontos, com a lista de compras da semana. Esse valor não aparece de novo.",
+    imagem: "/upsell2/mockup.webp",
+    imagem_alt: "365 Dias de Cardápios Prontos no celular",
+    preco_de: "R$ 14,90",
+    preco_texto: "Em vez de R$ 14,90, hoje você leva por:",
+    preco: "9,90",
+    preco_info: "pagamento único · acesso para sempre",
+    cta: "SIM, QUERO POR R$ 9,90",
+    cta_sub: "30 dias de garantia",
+    recusa: "Não, obrigada. Vou montar os cardápios sozinha"
+  },
+  downsell3: {
+    checkout: "CHECKOUT_DOWNSELL3_URL",
+    recusa_vai_para: "/obrigado",
+    eyebrow: "Espera! Última condição do seu pedido",
+    titulo: "O Método Congela & Pronto por menos",
+    subtitulo: "O mesmo método para cozinhar uma vez por semana, com a validade de cada preparo. Esse valor não aparece de novo.",
+    imagem: "/upsell3/mockup.webp",
+    imagem_alt: "Método Congela & Pronto no celular",
+    preco_de: "R$ 9,90",
+    preco_texto: "Em vez de R$ 9,90, hoje você leva por:",
+    preco: "4,90",
+    preco_info: "pagamento único · acesso para sempre",
+    cta: "SIM, QUERO POR R$ 4,90",
+    cta_sub: "30 dias de garantia",
+    recusa: "Não, obrigada. Quero finalizar meu pedido"
   },
   "front-downsell": {
     checkout: "CHECKOUT_FRONT_DOWNSELL_URL",
