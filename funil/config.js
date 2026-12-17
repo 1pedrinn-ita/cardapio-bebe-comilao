@@ -7,16 +7,16 @@
 
 window.FUNIL_CHECKOUTS = {
   CHECKOUT_FRONT_DOWNSELL_URL: "", // /downsell
-  CHECKOUT_UPSELL1_URL: "",        // /upsell1 (botões "Quero", R$ 17,90)
-  CHECKOUT_DOWNSELL1_URL: "",      // downsell que abre dentro do /upsell1 (R$ 12,90)
-  CHECKOUT_UPSELL2_URL: "",        // /upsell2 (R$ 14,90)
-  CHECKOUT_DOWNSELL2_URL: "",      // downsell que abre dentro do /upsell2 (R$ 9,90)
-  CHECKOUT_UPSELL3_URL: "",        // /upsell3 (R$ 9,90)
-  CHECKOUT_DOWNSELL3_URL: "",      // downsell que abre dentro do /upsell3 (R$ 4,90)
+  CHECKOUT_UPSELL1_URL: "https://app.zuptos.com.br/checkout/100202a7589b0a32",        // /upsell1 (botões "Quero", R$ 17,90)
+  CHECKOUT_DOWNSELL1_URL: "https://app.zuptos.com.br/checkout/9e6529407d01dc31",      // downsell que abre dentro do /upsell1 (R$ 12,90)
+  CHECKOUT_UPSELL2_URL: "https://app.zuptos.com.br/checkout/65629574542cf4e0",        // /upsell2 (R$ 14,90)
+  CHECKOUT_DOWNSELL2_URL: "https://app.zuptos.com.br/checkout/2881eaa5dd84a2d2",      // downsell que abre dentro do /upsell2 (R$ 9,90)
+  CHECKOUT_UPSELL3_URL: "https://app.zuptos.com.br/checkout/1ea918e82a598ca6",        // /upsell3 (R$ 9,90)
+  CHECKOUT_DOWNSELL3_URL: "https://app.zuptos.com.br/checkout/d6df48df0620c680",      // downsell que abre dentro do /upsell3 (R$ 4,90)
   CHECKOUT_BACKREDIRECT_URL: "",   // /back-redirect
-  CHECKOUT_BASICO_URL: "",            // index.html: Plano Básico (R$ 14,90)
-  CHECKOUT_COMPLETO_URL: "",          // index.html: Plano Completo (R$ 27,90)
-  CHECKOUT_COMPLETO_DESCONTO_URL: ""  // index.html: modal de upgrade (R$ 19,90)
+  CHECKOUT_BASICO_URL: "https://app.zuptos.com.br/checkout/197ce5fb7cbea90c",            // index.html: Plano Básico (R$ 14,90)
+  CHECKOUT_COMPLETO_URL: "https://app.zuptos.com.br/checkout/2092e2db7832bfc9",          // index.html: Plano Completo (R$ 27,90)
+  CHECKOUT_COMPLETO_DESCONTO_URL: "https://app.zuptos.com.br/checkout/49de4db65686e21d"  // index.html: modal de upgrade (R$ 19,90)
 };
 
 /* Preços do Upsell 2 e do Upsell 3, no formato "37,90".
