@@ -28,6 +28,8 @@
 /* ---------- computador ---------- */
 @media (min-width:1100px){
   body{max-width:none!important}
+  /* a caixa do construtor original limitava tudo a 1140px; aqui ela usa a tela toda */
+  .a-cont.a-i-cont{max-width:none!important;width:100%!important}
   :root{--px:max(40px,calc((100vw - 1120px)/2))}
   section h2{font-size:clamp(30px,2.6vw,40px)!important}
   .btn{max-width:440px;margin-left:auto;margin-right:auto}
@@ -92,6 +94,13 @@
 
   /* FAQ */
   .faq>*{max-width:820px;margin-left:auto!important;margin-right:auto!important}
+  .faq .demo-cta{padding-left:0!important;padding-right:0!important}
+
+  /* selo "+17.800 mamães" alinhado com o texto do topo */
+  .hero .prova-mini{justify-self:start;margin-left:0!important}
+
+  /* 7º bônus sozinho na última linha: fica no meio */
+  .bonuses>.bonus-card:last-child:nth-child(3n+1){grid-column:2}
 
   footer{padding-left:var(--px)!important;padding-right:var(--px)!important}
   .stick{max-width:760px!important}
